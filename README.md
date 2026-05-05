@@ -30,7 +30,7 @@ Projektet använder följande teknologier:
 ---
 
 ## 🗂️ Projektstruktur
-
+```bash
 project/
 │
 ├── app/                    # Core Flask application
@@ -69,7 +69,7 @@ project/
 ├── requirements.txt        # Dependencies
 ├── .gitignore
 └── README.md
-
+```
 ---
 
 ## ⚙️ Systemarkitektur
