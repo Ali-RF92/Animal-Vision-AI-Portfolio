@@ -6,6 +6,8 @@ Detta projekt syftar till att utveckla en bildklassificeringsmodell som kan iden
 
 Användaren kan ladda upp en bild (eller använda webbkamera i den avancerade versionen), och systemet förutsäger vilken djurart bilden tillhör samt visar ytterligare information.
 
+OBS!
+Vi börjar med ett mindre antal klasser (4–6) för att säkerställa bra modellprestanda och hög noggrannhet. Om vi har tillräckligt med tid och teamet är överens kan vi senare utöka projektet till att inkludera alla klasser (upp till 9) samt lägga till NightVision som en avancerad funktion.
 ---
 
 ## 🎯 Mål
