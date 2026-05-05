@@ -31,33 +31,65 @@ Projektet använder följande teknologier:
 
 ## 🗂️ Projektstruktur
 
-```bash
 project/
 │
-├── ml/                # Modellträning och prediktion
-├── backend/           # Flask API
-├── frontend/          # HTML, CSS, JS
-├── static/            # Bilder och resurser
-├── templates/         # HTML templates (Flask)
+├── app/                    # Core Flask application
+│   ├── __init__.py         # App initialization
+│   ├── routes.py           # API endpoints (e.g., /predict)
+│   ├── services/           # Business logic layer
+│   │   └── inference.py    # Load model + prediction logic
+│   └── utils/              # Helper functions (preprocessing, etc.)
+│       └── exp.txt         # (temporary / experimental file)
+│
+├── ml/                     # Machine Learning development
+│   ├── train.py            # Model training script
+│   ├── evaluate.py         # Model evaluation
+│   ├── model/              # Saved trained model
+│   │   └── model.h5
+│   └── notebooks/          # Jupyter notebooks
+│       └── Djurfoton.ipynb
+│
+├── dataset/                # Dataset (NOT pushed to GitHub)
+│
+├── templates/              # HTML templates (Flask)
+│   └── index.html
+│
+├── static/                 # Static files (CSS, JS, images)
+│   ├── css.css
+│   ├── js.js
+│   ├── assets/
+│   └── images/
+│
+├── tests/                  # Unit / integration tests (optional)
+│
+├── UI-UX/                  # Design resources (optional)
+│
+├── config.py               # Configuration (paths, settings)
+├── run.py                  # Application entry point
+├── requirements.txt        # Dependencies
+├── .gitignore
 └── README.md
-```
 
 ---
 
 ## ⚙️ Systemarkitektur
 
 ```text
-Användare (Webbläsare)
-        ↓
-Frontend (HTML/CSS/JS)
-        ↓
-Flask API (Backend)
-        ↓
-ML-modell (CNN)
-        ↓
-Prediktion + Resultat
-        ↓
-Frontend (visning)
+User (Browser)
+   ↓
+HTML (templates/index.html)
+   ↓
+JavaScript (static/js.js)
+   ↓
+Flask API (app/routes.py)
+   ↓
+Inference Logic (app/services/inference.py)
+   ↓
+ML Model (ml/model/model.h5)
+   ↓
+Prediction Result
+   ↓
+Back to Frontend (display result)
 ```
 
 ---
