@@ -1,4 +1,4 @@
-#  Djurklassificering med Maskininlärning
+# 🐾 Djurklassificering med Maskininlärning
 
 ## 📌 Projektbeskrivning
 
