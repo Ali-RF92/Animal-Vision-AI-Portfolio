@@ -1,4 +1,5 @@
 # check_balanced_dataset
+# terminal -> python ml/check_balanced_dataset
 
 import os
 
