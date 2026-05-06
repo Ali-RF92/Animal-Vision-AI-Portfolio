@@ -1,3 +1,6 @@
+# clean_dataset
+# terminal -> python ml/clean_dataset.py
+
 from PIL import Image
 import os
 
