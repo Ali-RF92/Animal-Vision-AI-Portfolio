@@ -6,12 +6,12 @@ import tensorflow as tf
 from sklearn.metrics import classification_report
 from sklearn.metrics import confusion_matrix
 
-from tensorflow.keras.preprocessing.image import ImageDataGenerator
+ImageDataGenerator = tf.keras.preprocessing.image.ImageDataGenerator
 
 
 # Load trained model
 model = tf.keras.models.load_model(
-    "ml/model/mobilenet_model.h5"
+    "ml/model/mobilenet_model.keras"
 )
 
 print("Model loaded successfully.")

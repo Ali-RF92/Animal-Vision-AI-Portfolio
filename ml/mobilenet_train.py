@@ -1,9 +1,10 @@
 # Imports
 import tensorflow as tf
-from tensorflow.keras.preprocessing.image import ImageDataGenerator
-from tensorflow.keras.applications import MobileNetV2
 from tensorflow.keras import layers, models
 from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
+
+ImageDataGenerator = tf.keras.preprocessing.image.ImageDataGenerator
+MobileNetV2 = tf.keras.applications.MobileNetV2
 
 print("TensorFlow version:", tf.__version__)
 
