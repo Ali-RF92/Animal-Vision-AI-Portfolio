@@ -526,3 +526,79 @@ This system can:
  - Predict the animal class
  - Connect to Flask web application
  - Support future webcam integration
+
+----------------------------------------------
+
+# Project Update — Animal Image Classification
+
+## Completed Work
+
+### Dataset Preparation
+
+* Selected and prepared the wildlife animal dataset from Kaggle
+* Chosen 6 animal classes:
+
+  * cheetah
+  * fox
+  * hyena
+  * lion
+  * tiger
+  * wolf
+* Cleaned corrupted and invalid image files
+* Split dataset into:
+
+  * train
+  * validation
+  * test
+* Added data augmentation for better generalization
+
+---
+
+### Machine Learning Development
+
+* Built and tested a basic CNN model
+* Implemented Transfer Learning using MobileNetV2
+* Configured:
+
+  * image preprocessing
+  * training pipeline
+  * callbacks
+  * model saving
+* Trained the model successfully
+
+---
+
+### Evaluation & Testing
+
+* Evaluated model performance on test dataset
+* Generated:
+
+  * classification report
+  * confusion matrix
+  * accuracy metrics
+* Achieved approximately 99% test accuracy
+
+---
+
+### Git & Project Structure
+
+* Organized ML project structure
+* Created feature branch:
+
+  * `feature/mobilenet-training`
+* Added project documentation and training notes
+
+---
+
+## Current Status
+
+ - Dataset preparation completed
+ - Model training completed
+ - Model evaluation completed
+
+### Next Step
+
+* Build prediction pipeline
+* Connect model to Flask backend
+* Develop frontend integration
+* Add image upload and real-time prediction
