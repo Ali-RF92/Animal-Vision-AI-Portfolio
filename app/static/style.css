@@ -1,0 +1,81 @@
+:root {
+    /* Colors */
+    --primary-color: #2d6cdf;
+    --primary-hover: #1f56b5;
+    --background-color: #f4f6f8;
+    --text-color: #222;
+    --muted-text: #666;
+    --card-bg: #ffffff;
+    --result-bg: #eef4ff;
+
+    /* Typography */
+    --font-main: 'Segoe UI', Arial, sans-serif;
+
+    /* Spacing */
+    --spacing-lg: 40px;
+    --spacing-md: 20px;
+    --spacing-sm: 10px;
+
+    /* Borders */
+    --radius: 12px;
+}
+
+/* Base */
+body {
+    font-family: var(--font-main);
+    background: var(--background-color);
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+}
+
+/* Layout */
+.container {
+    max-width: 700px;
+    margin: 80px auto;
+    background: var(--card-bg);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Typography */
+h1 {
+    margin-bottom: var(--spacing-sm);
+}
+
+p {
+    color: var(--muted-text);
+}
+
+/* Form */
+form {
+    margin-top: var(--spacing-md);
+}
+
+input[type="file"] {
+    margin-bottom: var(--spacing-md);
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--primary-color);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--primary-hover);
+}
+
+/* Result */
+.result {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: var(--result-bg);
+    border-radius: var(--radius);
+}
