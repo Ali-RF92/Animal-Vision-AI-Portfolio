@@ -3,9 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Animal Image Classifier</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+
+    <main class="container">
+        <header>
+            <h1>Animal Image Classifier</h1>
+            <p>Upload an image and let ML guess the animal</p>
+        </header>
+
+        <section class="upload-image">
+
+            <form method="post" enctype="multipart/form-data">
+                <input action="/predict" type="file" name="file" accept="image/*" required>
+                <button type="submit">Upload</button>
+            </form>
+
+        </section>
+
+        {% if result %}
+            <section class="result">
+                <h2>Result</h2>
+                <p>{{ result }}</p>
+            </section>
+        {% endif %}
+
+    </main>
     
 </body>
 </html>
