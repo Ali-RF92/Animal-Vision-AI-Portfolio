@@ -14,19 +14,16 @@ BATCH_SIZE = 32
 EPOCHS = 10
 TRAIN_PATH = "dataset_split/train"
 VAL_PATH = "dataset_split/val"
-MODEL_SAVE_PATH = "ml/model/mobilenet_model.h5"
+MODEL_SAVE_PATH = "ml/model/mobilenet_model.keras"
 
 # Data Generators
 train_generator = ImageDataGenerator(
 
-    rescale=1./255,
-
-    rotation_range=20,
-
-    zoom_range=0.2,
-
-    horizontal_flip=True
-)
+                                    rescale=1./255,
+                                    rotation_range=20,
+                                    zoom_range=0.2,
+                                    horizontal_flip=True
+                                )
 
 val_generator = ImageDataGenerator(
     rescale=1./255
