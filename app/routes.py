@@ -1,4 +1,5 @@
 # API endpoints (predict)
+
 """
 What does this route do?
 /
@@ -8,8 +9,8 @@ Home
    - save image
    - AI prediction
    - send result to frontend
-
 """
+
 import os
 from flask import Blueprint, render_template, request
 from services.prediction_service import predict_animal
