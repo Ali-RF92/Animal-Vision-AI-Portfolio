@@ -1,5 +1,14 @@
 # load model + predict
+"""
+What does this file do?
+The model is loaded only once
 
+It is very important because:
+
+It improves performance
+It makes Flask faster
+
+"""
 import tensorflow as tf
 import numpy as np
 from tensorflow.keras.preprocessing import image
