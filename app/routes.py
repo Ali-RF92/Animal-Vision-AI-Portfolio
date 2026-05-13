@@ -67,13 +67,14 @@ def predict():
 
     image.save(image_path)
 
+    # Image path for browser
+    image_url = f"/static/images/{image.filename}"
 
     # Run AI prediction
     result = predict_animal(image_path)
 
-
     return render_template(
         "index.html",
         result=result,
-        image_path=image_path
+        image_path=image_url
     )

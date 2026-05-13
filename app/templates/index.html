@@ -39,39 +39,36 @@
 
             </section>
 
-        {% if result.success %}
+        {% if result %}
 
-            <section class="result">
+            {% if result.success %}
+                <section class="result">
+                    <h2>Prediction Result</h2>
+                    <p>
+                        Animal:
+                        <strong>{{ result.animal }}</strong>
+                    </p>
 
-                <h2>Prediction Result</h2>
+                    <p>
+                        Confidence:
+                        <strong>{{ result.confidence }}%</strong>
+                    </p>
 
-                <p>
-                    Animal:
-                    <strong>{{ result.animal }}</strong>
-                </p>
+                    <img
+                        src="{{ image_path }}"
+                        width="300"
+                    >
+                </section>
 
-                <p>
-                    Confidence:
-                    <strong>{{ result.confidence }}%</strong>
-                </p>
-
-                <img
-                    src="{{ image_path }}"
-                    width="300"
-                >
-
-            </section>
-
-        {% else %}
-
-            <section class="result">
-
-                <p>
-                    {{ result.error }}
-                </p>
-
-            </section>
-
+            {% else %}
+                <section class="result">
+                    <p>
+                        Error:
+                        {{ result.error }}
+                    </p>
+                </section>
+            {% endif %}
+            
         {% endif %}
 
     </main>
