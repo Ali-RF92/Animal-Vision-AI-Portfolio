@@ -16,18 +16,62 @@
 
         <section class="upload-image">
 
-            <form method="POST" enctype="multipart/form-data">
-                <input action="/predict" type="file" name="file" accept="image/*" required>
-                <button type="submit">Upload</button>
-            </form>
+            <section class="upload-image">
 
-        </section>
+                <form
+                    action="/predict"
+                    method="POST"
+                    enctype="multipart/form-data"
+                >
 
-        {% if result %}
-            <section class="result">
-                <h2>Result</h2>
-                <p>{{ result }}</p>
+                    <input
+                        type="file"
+                        name="file"
+                        accept="image/*"
+                        required
+                    >
+
+                    <button type="submit">
+                        Upload
+                    </button>
+
+                </form>
+
             </section>
+
+        {% if result.success %}
+
+            <section class="result">
+
+                <h2>Prediction Result</h2>
+
+                <p>
+                    Animal:
+                    <strong>{{ result.animal }}</strong>
+                </p>
+
+                <p>
+                    Confidence:
+                    <strong>{{ result.confidence }}%</strong>
+                </p>
+
+                <img
+                    src="{{ image_path }}"
+                    width="300"
+                >
+
+            </section>
+
+        {% else %}
+
+            <section class="result">
+
+                <p>
+                    {{ result.error }}
+                </p>
+
+            </section>
+
         {% endif %}
 
     </main>
