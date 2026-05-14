@@ -1,25 +1,25 @@
-# check_balanced_dataset
-# terminal -> python ml/check_balanced_dataset.py
+from pathlib import Path
+import sys
 
-import os
+sys.path.append(str(Path(__file__).resolve().parents[2] / "src"))
 
-base = "dataset_split/train"
+from config import PROCESSED_DIR
 
-if not os.path.exists(base):
+base = PROCESSED_DIR  
+
+if not base.exists():
     print(f"Error: Folder '{base}' does not exist.")
     exit()
-    
 
-for cls in os.listdir(base):
-    path = os.path.join(base, cls)
-    if not os.path.isdir(path):
-        print(f"Warning: '{path}' is not a directory.")
+for split_path in base.iterdir():  # train / val / test
+    if not split_path.is_dir():
         continue
-    print(cls, len(os.listdir(path)))
-    
-"""
-Data augmentation increases dataset diversity 
-and helps reduce overfitting by generating slightly 
-modified versions of training images.
 
-"""
+    print(f"\n{split_path.name.upper()}")
+
+    for cls_path in split_path.iterdir():
+        if not cls_path.is_dir():
+            continue
+
+        count = len([f for f in cls_path.iterdir() if f.is_file()])
+        print(f"{cls_path.name}: {count}")

@@ -1,39 +1,48 @@
-# clean_dataset
-# terminal -> python ml/clean_dataset.py
-
+from pathlib import Path
 from PIL import Image
-import os
+import sys
 
-DATASET_PATH = "dataset"
+# Allow import from src/
+sys.path.append(str(Path(__file__).resolve().parents[2] / "src"))
 
-valid_extensions = [".jpg", ".jpeg", ".png"]
+from config import RAW_DATA_DIR, VALID_IMAGE_EXTENSIONS
 
-for class_name in os.listdir(DATASET_PATH):
+DATASET_PATH = RAW_DATA_DIR  
 
-    class_path = os.path.join(DATASET_PATH, class_name)
+removed_files = 0
+checked_files = 0
 
-    if not os.path.isdir(class_path):
+if not DATASET_PATH.exists():
+    raise FileNotFoundError(f"Dataset folder not found: {DATASET_PATH}")
+
+for class_path in DATASET_PATH.iterdir():
+    if not class_path.is_dir():
         continue
 
-    print(f"\nChecking class: {class_name}")
+    print(f"\nChecking class: {class_path.name}")
 
-    for filename in os.listdir(class_path):
-
-        file_path = os.path.join(class_path, filename)
-
-        # Delete non-image files
-        if not any(filename.lower().endswith(ext) for ext in valid_extensions):
-            print(f"Removing non-image file: {file_path}")
-            os.remove(file_path)
+    for file_path in class_path.iterdir():
+        if not file_path.is_file():
             continue
 
-        # Check for image corruption
-        try:
-            img = Image.open(file_path)
-            img.verify()
+        # Remove non-image files
+        if file_path.suffix.lower() not in VALID_IMAGE_EXTENSIONS:
+            print(f"Removing non-image file: {file_path}")
+            file_path.unlink()
+            removed_files += 1
+            continue
 
-        except Exception as e:
+        # Check corruption
+        try:
+            with Image.open(file_path) as img:
+                img.verify()
+            checked_files += 1
+
+        except Exception:
             print(f"Removing corrupted image: {file_path}")
-            os.remove(file_path)
+            file_path.unlink()
+            removed_files += 1
 
 print("\nDataset cleaning completed.")
+print(f"Checked files: {checked_files}")
+print(f"Removed files: {removed_files}")

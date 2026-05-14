@@ -8,31 +8,27 @@ from sklearn.metrics import confusion_matrix
 
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 
+from config import TEST_DIR, MODELS_DIR, IMAGE_SIZE, BATCH_SIZE
+
 
 # Load trained model
-model = tf.keras.models.load_model(
-    "ml/model/mobilenet_model.h5"
-)
+model_path = MODELS_DIR / "mobilenet_model.keras"
+
+model = tf.keras.models.load_model(model_path)
 
 print("Model loaded successfully.")
-
-
-# Configuration
-IMG_SIZE = 224
-BATCH_SIZE = 32
 
 
 # Test dataset generator
 test_generator = ImageDataGenerator(rescale=1./255)
 
 test_data = test_generator.flow_from_directory(
-
-                                                "dataset_split/test",
-                                                target_size=(IMG_SIZE, IMG_SIZE),
-                                                batch_size=BATCH_SIZE,
-                                                class_mode='categorical',
-                                                shuffle=False
-                                            )
+    TEST_DIR,
+    target_size=IMAGE_SIZE,
+    batch_size=BATCH_SIZE,
+    class_mode='categorical',
+    shuffle=False
+)
 
 
 # Predict
@@ -46,10 +42,10 @@ class_names = list(test_data.class_indices.keys())
 print("\nClassification Report:\n")
 
 report = classification_report(
-                                true_classes,
-                                predicted_classes,
-                                target_names=class_names
-                            )
+    true_classes,
+    predicted_classes,
+    target_names=class_names
+)
 
 print(report)
 
@@ -58,9 +54,9 @@ print(report)
 print("\nConfusion Matrix:\n")
 
 cm = confusion_matrix(
-                        true_classes,
-                        predicted_classes
-                    )
+    true_classes,
+    predicted_classes
+)
 
 print(cm)
 

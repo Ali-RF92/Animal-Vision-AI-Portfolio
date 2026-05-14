@@ -13,22 +13,26 @@
             <h1>Animal Image Classifier</h1>
             <p>Upload an image and let ML guess the animal</p>
         </header>
-
-        <section class="upload-image">
-
-            <form method="post" enctype="multipart/form-data">
-                <input action="/predict" type="file" name="file" accept="image/*" required>
-                <button type="submit">Upload</button>
-            </form>
-
-        </section>
-
-        {% if result %}
-            <section class="result">
-                <h2>Result</h2>
-                <p>{{ result }}</p>
+            <section class="upload-image">
+                <form action="/predict" method="post" enctype="multipart/form-data">
+                    <input type="file" name="file" accept="image/*" required>
+                    <button type="submit">Upload</button>
+                </form>
             </section>
-        {% endif %}
+
+            {% if error %}
+                <section class="error">
+                    <p>{{ error }}</p>
+                </section>
+            {% endif %}
+
+            {% if predicted_class %}
+                <section class="result">
+                    <h2>Result</h2>
+                    <p>Animal: {{ predicted_class }}</p>
+                    <p>Confidence: {{ confidence }}</p>
+                </section>
+            {% endif %}
 
     </main>
     

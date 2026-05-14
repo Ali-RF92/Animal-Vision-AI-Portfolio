@@ -1,19 +1,29 @@
-import os
+from pathlib import Path
 import shutil
 import random
+import sys
 
-SOURCE_DIR = "dataset"
-TARGET_DIR = "dataset_split"
+sys.path.append(str(Path(__file__).resolve().parents[2] / "src"))
+
+from config import RAW_DATA_DIR, PROCESSED_DIR, SEED
+
+SOURCE_DIR = RAW_DATA_DIR          # data/raw (NOW DELETED, but we can keep it for reference)
+TARGET_DIR = PROCESSED_DIR         # data/processed
 
 SPLIT_RATIO = (0.7, 0.15, 0.15)
 
-for split in ["train", "val", "test"]:
-    for cls in os.listdir(SOURCE_DIR):
-        os.makedirs(os.path.join(TARGET_DIR, split, cls), exist_ok=True)
+random.seed(SEED)
 
-for cls in os.listdir(SOURCE_DIR):
-    cls_path = os.path.join(SOURCE_DIR, cls)
-    images = os.listdir(cls_path)
+for split in ["train", "val", "test"]:
+    for cls_path in SOURCE_DIR.iterdir():
+        if cls_path.is_dir():
+            (TARGET_DIR / split / cls_path.name).mkdir(parents=True, exist_ok=True)
+
+for cls_path in SOURCE_DIR.iterdir():
+    if not cls_path.is_dir():
+        continue
+
+    images = [f for f in cls_path.iterdir() if f.is_file()]
     random.shuffle(images)
 
     train_end = int(len(images) * SPLIT_RATIO[0])
@@ -24,15 +34,12 @@ for cls in os.listdir(SOURCE_DIR):
     test_imgs = images[val_end:]
 
     for img in train_imgs:
-        shutil.copy(os.path.join(cls_path, img),
-                    os.path.join(TARGET_DIR, "train", cls, img))
+        shutil.copy(img, TARGET_DIR / "train" / cls_path.name / img.name)
 
     for img in val_imgs:
-        shutil.copy(os.path.join(cls_path, img),
-                    os.path.join(TARGET_DIR, "val", cls, img))
+        shutil.copy(img, TARGET_DIR / "val" / cls_path.name / img.name)
 
     for img in test_imgs:
-        shutil.copy(os.path.join(cls_path, img),
-                    os.path.join(TARGET_DIR, "test", cls, img))
+        shutil.copy(img, TARGET_DIR / "test" / cls_path.name / img.name)
 
 print("Dataset split done!")
