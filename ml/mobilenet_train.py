@@ -12,22 +12,26 @@ print("TensorFlow version:", tf.__version__)
 # Configuration
 IMG_SIZE = 224
 BATCH_SIZE = 32
-EPOCHS = 10
+EPOCHS = 5
 TRAIN_PATH = "dataset_split/train"
 VAL_PATH = "dataset_split/val"
 MODEL_SAVE_PATH = "ml/model/mobilenet_model.keras"
 
 # Data Generators
 train_generator = ImageDataGenerator(
+                            preprocessing_function=tf.keras.applications.mobilenet_v2.preprocess_input,
 
-                                    rescale=1./255,
-                                    rotation_range=20,
-                                    zoom_range=0.2,
-                                    horizontal_flip=True
-                                )
+                            rotation_range=20,
+                            zoom_range=0.2,
+                            horizontal_flip=True,
+                            brightness_range=[0.8, 1.2],
+
+                            width_shift_range=0.1,
+                            height_shift_range=0.1
+                        )
 
 val_generator = ImageDataGenerator(
-    rescale=1./255
+    preprocessing_function=tf.keras.applications.mobilenet_v2.preprocess_input
 )
 
 # Load Dataset
@@ -53,13 +57,26 @@ base_model = MobileNetV2(
                         )
 
 # Freeze Base Model
-base_model.trainable = False
+# Enable fine-tuning
+base_model.trainable = True
+
+# Freeze most layers
+for layer in base_model.layers[:-30]:
+    layer.trainable = False
 """
 Why freeze?
 Because:
 MobileNet is already trained on ImageNet
 We just train a new classifier
 It will be faster and more accurate
+-----
+What this means
+We:
+   - keep MobileNet mostly frozen
+   - only train the last 30 layers
+   - so the model:
+   - retains general vision knowledge
+   - but adapts to the animals in your dataset
 
 """
 
@@ -75,7 +92,7 @@ model = models.Sequential([
 
 # Compile Model
 model.compile(
-                optimizer='adam',
+                optimizer=tf.keras.optimizers.Adam(learning_rate=0.00001),
                 loss='categorical_crossentropy',
                 metrics=['accuracy']
             )
