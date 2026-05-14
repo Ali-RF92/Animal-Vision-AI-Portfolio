@@ -2,37 +2,43 @@
 
 """
 What does this route do?
+
 /
 Home
-   - /predict
-   - image upload
-   - save image
-   - AI prediction
-   - send result to frontend
+
+/predict
+- image upload
+- save image
+- AI prediction
+- generate Grad-CAM
+- send result to frontend
 """
 
 import os
-from flask import Blueprint, render_template, request
-from services.prediction_service import predict_animal
 
+from flask import Blueprint, render_template, request
+
+from services.prediction_service import predict_animal
+from services.gradcam_service import generate_gradcam
 
 main_bp = Blueprint("main", __name__)
 
-
-UPLOAD_FOLDER = "app/static/images"
+UPLOAD_FOLDER = "app/static/uploads"
 
 
 @main_bp.route("/")
 def index():
 
-    return render_template("index.html")
+    return render_template(
+        "index.html",
+        result=None
+    )
 
 
 @main_bp.route("/predict", methods=["POST"])
 def predict():
 
     image = request.files.get("file")
-
 
     # Check if image exists
     if not image:
@@ -45,7 +51,6 @@ def predict():
             }
         )
 
-
     # Check file type
     if not image.mimetype.startswith("image/"):
 
@@ -57,24 +62,29 @@ def predict():
             }
         )
 
-
-    # Create upload folder if not exists
+    # Create upload folder
     os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
-
     # Save uploaded image
-    image_path = f"{UPLOAD_FOLDER}/{image.filename}"
+    image_path = os.path.join(
+        UPLOAD_FOLDER,
+        image.filename
+    )
 
     image.save(image_path)
 
-    # Image path for browser
-    image_url = f"/static/images/{image.filename}"
+    # Browser image path
+    image_url = f"/static/uploads/{image.filename}"
 
-    # Run AI prediction
+    # AI prediction
     result = predict_animal(image_path)
+
+    # Generate Grad-CAM image
+    gradcam_url = generate_gradcam(image_path)
 
     return render_template(
         "index.html",
         result=result,
-        image_path=image_url
+        image_path=image_url,
+        gradcam_path=gradcam_url
     )

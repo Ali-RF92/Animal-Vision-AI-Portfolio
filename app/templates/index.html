@@ -71,6 +71,17 @@
             
         {% endif %}
 
+        {% if gradcam_path %}
+
+            <h3>AI Attention Map</h3>
+
+            <img
+                src="{{ gradcam_path }}"
+                width="300"
+            >
+
+        {% endif %}
+
     </main>
     
 </body>

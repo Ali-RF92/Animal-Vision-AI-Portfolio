@@ -602,3 +602,22 @@ This system can:
 * Connect model to Flask backend
 * Develop frontend integration
 * Add image upload and real-time prediction
+
+------------------------------------------
+(Ali)
+Upload image
+      ↓
+Predict animal
+      ↓
+Generate GradCAM
+      ↓
+Save heatmap image
+      ↓
+Display in HTML
+
+Prediction Result
+Animal: elephant
+Confidence: 97%
+
+[ Original Image ]
+[ AI Heatmap Image ]

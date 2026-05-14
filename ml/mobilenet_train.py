@@ -17,6 +17,7 @@ TRAIN_PATH = "dataset_split/train"
 VAL_PATH = "dataset_split/val"
 MODEL_SAVE_PATH = "ml/model/mobilenet_model.keras"
 
+
 # Data Generators
 train_generator = ImageDataGenerator(
                             preprocessing_function=tf.keras.applications.mobilenet_v2.preprocess_input,
@@ -48,6 +49,8 @@ val_data = val_generator.flow_from_directory(
                                                 batch_size=BATCH_SIZE,
                                                 class_mode='categorical'
                                             )
+
+NUM_CLASSES = len(train_data.class_indices)
 
 # Load MobileNetV2
 base_model = MobileNetV2(
@@ -86,7 +89,7 @@ model = models.Sequential([
                             layers.GlobalAveragePooling2D(),
                             layers.Dense(128, activation='relu'),
                             layers.Dropout(0.3),
-                            layers.Dense(6, activation='softmax') # we have 6 classes
+                            layers.Dense(NUM_CLASSES, activation='softmax') # we have NUM_CLASSES 
                         ])
 
 

@@ -21,18 +21,25 @@ IMG_WIDTH = 224
 
 
 class_names = [
-    "cheetah",
-    "fox",
-    "hyena",
-    "lion",
-    "tiger",
-    "wolf"
+    "butterfly",
+    "cat",
+    "chicken",
+    "cow",
+    "dog",
+    "elephant",
+    "horse",
+    "sheep",
+    "spider",
+    "squirrel"
 ]
 
 
 # Load model once
 model = tf.keras.models.load_model(MODEL_PATH)
 
+# Force model build
+dummy_input = tf.random.normal((1, 224, 224, 3))
+_ = model(dummy_input)
 
 def predict_image(image_path):
 
