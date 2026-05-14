@@ -17,7 +17,7 @@ Home
 import os
 
 from flask import Blueprint, render_template, request
-
+from services.ela_service import generate_ela
 from services.prediction_service import predict_animal
 from services.gradcam_service import generate_gradcam
 
@@ -82,9 +82,13 @@ def predict():
     # Generate Grad-CAM image
     gradcam_url = generate_gradcam(image_path)
 
+    # Generate ELA image
+    ela_url = generate_ela(image_path)
+
     return render_template(
         "index.html",
         result=result,
         image_path=image_url,
-        gradcam_path=gradcam_url
+        gradcam_path=gradcam_url,
+        ela_path=ela_url
     )
