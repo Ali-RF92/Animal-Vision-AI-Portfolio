@@ -1,9 +1,8 @@
 # API endpoints (predict)
 
-"fix this part"
-from unittest import result
 
 from flask import Blueprint, render_template, request
+from services.prediction_service import predict_animal
 
 
 
@@ -21,11 +20,13 @@ def predict():
     image = request.files.get("file")
 
     if not image:
-        return render_template("index.html", result="No file uploaded")
+        return render_template("index.html", error="No file uploaded")
 
     if not image.mimetype.startswith("image/"):
-        return render_template("index.html", result="Invalid file type")
+        return render_template("index.html", error="Invalid file type")
 
     result = predict_animal(image)
 
-    return render_template("index.html", result=result)
+    return render_template("index.html",
+                           predicted_class=result["class"],
+                            confidence=result["confidence"])
