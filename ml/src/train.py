@@ -1,10 +1,17 @@
+from sklearn.metrics import roc_auc_score
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras import layers, models
 
 from config import TRAIN_DIR, VAL_DIR, IMAGE_SIZE, BATCH_SIZE
 
 # Generators
-train_gen = ImageDataGenerator(rescale=1./255)
+train_gen = ImageDataGenerator( rescale=1./255,
+                                rotation_range=20,
+                                width_shift_range=0.1,
+                                height_shift_range=0.1,
+                                zoom_range=0.1,
+                                horizontal_flip=True
+)
 val_gen = ImageDataGenerator(rescale=1./255)
 
 train_data = train_gen.flow_from_directory(
