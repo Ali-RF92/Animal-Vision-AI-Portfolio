@@ -1,4 +1,4 @@
-# Imports
+import json
 import tensorflow as tf
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras.applications import MobileNetV2
@@ -36,6 +36,13 @@ train_data = train_generator.flow_from_directory(
     class_mode='categorical',
     seed=SEED
 )
+
+
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
+
+with open(MODELS_DIR / "class_indices.json", "w") as f:
+    json.dump(train_data.class_indices, f)
+    
 
 val_data = val_generator.flow_from_directory(
     VAL_DIR,

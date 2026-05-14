@@ -1,6 +1,7 @@
 from sklearn.metrics import roc_auc_score
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras import layers, models
+import json
 
 from config import TRAIN_DIR, VAL_DIR, IMAGE_SIZE, BATCH_SIZE,MODELS_DIR
 
@@ -20,6 +21,12 @@ train_data = train_gen.flow_from_directory(
     batch_size=BATCH_SIZE,
     class_mode='categorical'
 )
+
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
+
+with open(MODELS_DIR / "class_indices.json", "w") as f:
+    json.dump(train_data.class_indices, f)
+    
 
 val_data = val_gen.flow_from_directory(
     VAL_DIR,

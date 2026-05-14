@@ -1,7 +1,7 @@
 # API endpoints (predict)
 
 from flask import Blueprint, render_template, request
-from services.prediction_service import predict_animal
+from services.prediction_service import predict_image
 
 
 main_bp = Blueprint("main", __name__)
@@ -14,15 +14,15 @@ def index():
 
 @main_bp.route("/predict", methods=["POST"])
 def predict():
-    image = request.files.get("file")
+    uploaded_image = request.files.get("file")
 
-    if not image:
+    if not uploaded_image:
         return render_template("index.html", error="No file uploaded")
 
-    if not image.mimetype.startswith("image/"):
+    if not uploaded_image.mimetype.startswith("image/"):
         return render_template("index.html", error="Invalid file type")
 
-    result = predict_animal(image)
+    result = predict_image(uploaded_image)
 
     return render_template(
         "index.html",
