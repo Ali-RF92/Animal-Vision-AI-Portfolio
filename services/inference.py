@@ -1,4 +1,4 @@
-# load model + predict
+# inference.py / load model + predict
 """
 What does this file do?
 The model is loaded only once
