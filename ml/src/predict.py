@@ -1,6 +1,7 @@
 import numpy as np
-import tensorflow as tf
 from tensorflow.keras.preprocessing import image
+from tensorflow.keras.models import load_model
+
 from PIL import Image
 import json
 
@@ -9,7 +10,7 @@ from config import MODELS_DIR, IMAGE_SIZE
 
 MODEL_PATH = MODELS_DIR / "mobilenet_model.keras"
 
-model = tf.keras.models.load_model(MODEL_PATH)
+model = load_model(MODEL_PATH)
 
 
 with open(MODELS_DIR / "class_indices.json") as f:

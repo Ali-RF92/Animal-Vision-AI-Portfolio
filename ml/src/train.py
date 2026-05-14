@@ -54,5 +54,6 @@ history = model.fit(
     epochs=3
 )
 
+# save model
 MODELS_DIR.mkdir(exist_ok=True, parents=True)
 model.save(MODELS_DIR / "cnn_model.keras")

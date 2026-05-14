@@ -12,7 +12,6 @@ from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from config import TEST_DIR, MODELS_DIR, IMAGE_SIZE, BATCH_SIZE, MODELS_DIR
 
 
-
 # Test dataset generator
 test_generator = ImageDataGenerator(rescale=1./255)
 
@@ -25,18 +24,34 @@ test_data = test_generator.flow_from_directory(
 )
 
 
-# Load trained model
-model_path = MODELS_DIR / "mobilenet_model.keras"
-
+# Load trained models
 cnn_model = load_model(MODELS_DIR / "cnn_model.keras")
-# mobilenet_model = load_model(model_path)
+mobilenet_model = load_model(MODELS_DIR / "mobilenet_model.keras")
 
 print("Model loaded successfully.")
 
 
 
+#  Accuracy
+cnn_loss, cnn_accuracy = cnn_model.evaluate(test_data)
+
+test_data.reset()  # Reset generator for second evaluation
+
+mobilenet_loss, mobilenet_accuracy = mobilenet_model.evaluate(test_data)
+
+print("\nAccuracy in CNN model:")
+print("Test loss:", cnn_loss)
+print("Test accuracy:", cnn_accuracy)
+
+
+print("\nAccuracy in MobileNetV2 model:")
+print("Test loss:", mobilenet_loss)
+print("Test accuracy:", mobilenet_accuracy)
+
+
+"""
 # Predict
-predictions = model.predict(test_data)
+predictions = cnn_model.predict(test_data)
 predicted_classes = np.argmax(predictions, axis=1)
 true_classes = test_data.classes
 class_names = list(test_data.class_indices.keys())
@@ -62,10 +77,6 @@ cm = confusion_matrix(
     predicted_classes
 )
 
-print(cm)
+print(cm)"""
 
 
-# Final Accuracy
-loss, accuracy = model.evaluate(test_data)
-
-print(f"\nTest Accuracy: {accuracy:.2f}")

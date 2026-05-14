@@ -12,9 +12,6 @@ print("TensorFlow version:", tf.__version__)
 
 # Configuration
 EPOCHS = 10
-MODEL_SAVE_PATH = MODELS_DIR / "mobilenet_model.keras"
-
-# Ensure model folder exists
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -45,7 +42,8 @@ val_data = val_generator.flow_from_directory(
     target_size=IMAGE_SIZE,
     batch_size=BATCH_SIZE,
     class_mode='categorical',
-    seed=SEED
+    seed=SEED,
+    shuffle=False
 )
 
 print("Classes:", train_data.class_indices)
@@ -98,7 +96,7 @@ early_stop = EarlyStopping(
 
 # ModelCheckpoint -> Saves the best model
 checkpoint = ModelCheckpoint(
-    MODEL_SAVE_PATH,
+    MODELS_DIR / "mobilenet_model.keras",
     monitor='val_loss',
     save_best_only=True
 )
@@ -112,14 +110,6 @@ history = model.fit(
     callbacks=[early_stop, checkpoint]
 )
 
-
-# Save Final Model
-model.save(MODEL_SAVE_PATH)
-
-print("Model saved successfully.")
+print("Best model saved successfully.")
 
 
-# Show Accuracy
-loss, accuracy = model.evaluate(val_data)
-
-print(f"\nValidation Accuracy: {accuracy:.2f}")
