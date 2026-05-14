@@ -2,7 +2,7 @@ from sklearn.metrics import roc_auc_score
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 from tensorflow.keras import layers, models
 
-from config import TRAIN_DIR, VAL_DIR, IMAGE_SIZE, BATCH_SIZE
+from config import TRAIN_DIR, VAL_DIR, IMAGE_SIZE, BATCH_SIZE,MODELS_DIR
 
 # Generators
 train_gen = ImageDataGenerator( rescale=1./255,
@@ -53,3 +53,6 @@ history = model.fit(
     validation_data=val_data,
     epochs=3
 )
+
+MODELS_DIR.mkdir(exist_ok=True, parents=True)
+model.save(MODELS_DIR / "cnn_model.keras")

@@ -6,17 +6,11 @@ import tensorflow as tf
 from sklearn.metrics import classification_report
 from sklearn.metrics import confusion_matrix
 
+from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 
-from config import TEST_DIR, MODELS_DIR, IMAGE_SIZE, BATCH_SIZE
+from config import TEST_DIR, MODELS_DIR, IMAGE_SIZE, BATCH_SIZE, MODELS_DIR
 
-
-# Load trained model
-model_path = MODELS_DIR / "mobilenet_model.keras"
-
-model = tf.keras.models.load_model(model_path)
-
-print("Model loaded successfully.")
 
 
 # Test dataset generator
@@ -29,6 +23,16 @@ test_data = test_generator.flow_from_directory(
     class_mode='categorical',
     shuffle=False
 )
+
+
+# Load trained model
+model_path = MODELS_DIR / "mobilenet_model.keras"
+
+cnn_model = load_model(MODELS_DIR / "cnn_model.keras")
+# mobilenet_model = load_model(model_path)
+
+print("Model loaded successfully.")
+
 
 
 # Predict
