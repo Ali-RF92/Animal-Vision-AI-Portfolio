@@ -253,85 +253,94 @@ Detta projekt är utvecklat för utbildningsändamål.
 
 ---------------------------
 last version:
-Animal AI Vision — Features & Improvements
-Core AI Features
-Animal image classification using Deep Learning
-MobileNetV2-based trained model
-Real-time image prediction through Flask web app
-Confidence score generation
-Top-3 prediction probabilities
-Unknown animal detection using confidence thresholding
-Explainable AI Features
-Grad-CAM attention map visualization
-Error Level Analysis (ELA) visualization
-Neural network focus region analysis
-Side-by-side explainability dashboard
-Backend Improvements
-Modular Flask architecture
-Service layer separation
-Single model load for improved performance
-Image validation and upload handling
-Automatic upload folder creation
-Automatic cleanup support for generated files
-Frontend / UI-UX Improvements
-Modern AI dashboard interface
-Glassmorphism design
-Gradient background effects
-Smooth shadows and card layouts
-Responsive design
-Animated confidence progress bars
-Top-3 prediction visualization
-AI confidence severity indicator
-Upload preview system
-Drag & drop image upload
-Advanced loading overlay
-AI processing step visualization
-Dark mode toggle support
-AI Processing Experience
-Animated loading spinner
-Simulated AI pipeline progress
-Step-by-step inference visualization:
-Uploading image
-Running neural network
-Generating attention map
-Running ELA analysis
-Finalizing result
-Explainability Dashboard
-Original uploaded image
-AI attention heatmap
-ELA compression analysis
-Professional AI analysis layout
-Model Reliability Improvements
-Confidence-based trust indicator
-Unknown image warning system
-Low-confidence detection
-Safer prediction handling for out-of-dataset images
-Git & Collaboration Workflow
-Feature branch workflow
-Dedicated UI/UX branch
-GitHub issue planning
-Organized commit structure
-Team-friendly architecture
-Technologies Used
-Python
-Flask
-TensorFlow / Keras
-MobileNetV2
-OpenCV
-NumPy
-HTML5
-CSS3
-JavaScript
-Future Improvements
-Open-set recognition
-Better OOD (Out-of-distribution) detection
-Real-time webcam inference
-Model comparison dashboard
-Explainability tabs
-User upload history
-API deployment
-Docker support
-HuggingFace / Render deployment
-Authentication system
-Model versioning
-Performance analytics
+## Animal AI Vision — Features & Improvements
+### Core AI Features
+   - Animal image classification using Deep Learning
+   - MobileNetV2-based trained model
+   - Real-time image prediction through Flask web app
+   - Confidence score generation
+   - Top-3 prediction probabilities
+   - Unknown animal detection using confidence thresholding
+
+### Explainable AI Features
+   - Grad-CAM attention map visualization
+   - Error Level Analysis (ELA) visualization
+   - Neural network focus region analysis
+   - Side-by-side explainability dashboard
+
+### Backend Improvements
+   - Modular Flask architecture
+   - Service layer separation
+   - Single model load for improved performance
+   - Image validation and upload handling
+   - Automatic upload folder creation
+   - Automatic cleanup support for generated files
+
+### Frontend / UI-UX Improvements
+   - Modern AI dashboard interface
+   - Glassmorphism design
+   - Gradient background effects
+   - Smooth shadows and card layouts
+   - Responsive design
+   - Animated confidence progress bars
+   - Top-3 prediction visualization
+   - AI confidence severity indicator
+   - Upload preview system
+   - Drag & drop image upload
+   - Advanced loading overlay
+   - AI processing step visualization
+   - Dark mode toggle support
+
+### AI Processing Experience
+- Animated loading spinner
+- Simulated AI pipeline progress
+- Step-by-step inference visualization:
+   - Uploading image
+   - Running neural network
+   - Generating attention map
+   - Running ELA analysis
+   - Finalizing result
+
+### Explainability Dashboard
+   - Original uploaded image
+   - AI attention heatmap
+   - ELA compression analysis
+   - Professional AI analysis layout
+
+### Model Reliability Improvements
+   - Confidence-based trust indicator
+   - Unknown image warning system
+   - Low-confidence detection
+   - Safer prediction handling for out-of-dataset images
+
+### Git & Collaboration Workflow
+   - Feature branch workflow
+   - Dedicated UI/UX branch
+   - GitHub issue planning
+   - Organized commit structure
+   - Team-friendly architecture
+
+### Technologies Used
+   - Python
+   - Flask
+   - TensorFlow / Keras
+   - MobileNetV2
+   - OpenCV
+   - NumPy
+   - HTML5
+   - CSS3
+   - JavaScript
+
+### Future Improvements
+   - Open-set recognition
+   - Better OOD (Out-of-distribution) detection
+   - Real-time webcam inference
+   - Model comparison dashboard
+   - Explainability tabs
+   - User upload history
+   - API deployment
+   - Docker support
+   - HuggingFace / Render deployment
+   - Authentication system
+   - Model versioning
+   - Performance analytics
