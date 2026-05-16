@@ -56,3 +56,31 @@ function showPreview(file) {
     reader.readAsDataURL(file);
 
 }
+
+
+
+// LOADING OVERLAY
+const uploadForm = document.getElementById("upload-form");
+const loadingOverlay = document.getElementById("loading-overlay");
+const loadingText = document.getElementById("loading-text");
+
+
+uploadForm.addEventListener("submit", () => {
+    loadingOverlay.style.display = "flex";
+    const messages = [
+
+        "Running neural network...",
+        "Generating attention map...",
+        "Running ELA analysis...",
+        "Preparing AI results..."
+    ];
+
+    let index = 0;
+
+    setInterval(() => {
+
+        index++;
+        if (index >= messages.length) {index = 0;}
+        loadingText.innerText = messages[index];}, 1800);
+
+        });

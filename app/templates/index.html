@@ -22,6 +22,7 @@
 </head>
 
 <body>
+    
 
     <!-- Background Glow -->
     <div class="background-glow"></div>
@@ -244,7 +245,27 @@
         {% endif %}
 
     </main>
-<script src="{{ url_for('static', filename='js.js') }}"></script>
+
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+
+        <div class="loader-card">
+
+            <div class="spinner"></div>
+
+            <h2>Analyzing Image...</h2>
+
+            <p id="loading-text">
+                Running neural network...
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- javaScript runner -->
+    <script src="{{ url_for('static', filename='js.js') }}"></script>
 </body>
 
 </html>
