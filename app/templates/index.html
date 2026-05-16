@@ -22,7 +22,6 @@
 </head>
 
 <body>
-    
 
     <!-- Background Glow -->
     <div class="background-glow"></div>
@@ -51,7 +50,10 @@
                 id="upload-form"
             >
 
-                <label class="drop-zone" id="drop-zone">
+                <label
+                    class="drop-zone"
+                    id="drop-zone"
+                >
 
                     <input
                         type="file"
@@ -66,19 +68,24 @@
 
                         <h3>Drop image here</h3>
 
-                        <p>or click to browse</p>
+                        <p>
+                            or click to browse
+                        </p>
 
                     </div>
 
                 </label>
 
+                <!-- Preview Image -->
                 <img
                     id="preview-image"
                     class="preview-image"
                 >
 
                 <button type="submit">
+
                     Analyze Image
+
                 </button>
 
             </form>
@@ -86,7 +93,7 @@
         </section>
 
 
-        <!-- Result Section -->
+        <!-- RESULT SECTION -->
         {% if result %}
 
             {% if result.success %}
@@ -128,7 +135,7 @@
 
                         </p>
 
-                        <!-- Progress Bar -->
+                        <!-- Main Progress -->
                         <div class="progress-container">
 
                             <div
@@ -141,6 +148,43 @@
                             </div>
 
                         </div>
+
+                    </div>
+
+
+                    <!-- TOP 3 PREDICTIONS -->
+                    <div class="top-predictions">
+
+                        <h3>Top AI Predictions</h3>
+
+                        {% for item in result.top_predictions %}
+
+                            <div class="prediction-row">
+
+                                <span>
+
+                                    {{ item.animal }}
+
+                                </span>
+
+                                <span>
+
+                                    {{ item.confidence }}%
+
+                                </span>
+
+                            </div>
+
+                            <div class="mini-progress">
+
+                                <div
+                                    class="mini-progress-fill"
+                                    style="width: {{ item.confidence }}%"
+                                ></div>
+
+                            </div>
+
+                        {% endfor %}
 
                     </div>
 
@@ -161,6 +205,7 @@
 
             {% else %}
 
+                <!-- Error Card -->
                 <section class="prediction-card error-card">
 
                     <h2>Error</h2>
@@ -177,36 +222,8 @@
 
         {% endif %}
 
-        <!-- TOP 3 PREDICTIONS -->
 
-        <div class="top-predictions">
-
-            <h3>Top AI Predictions</h3>
-
-            {% for item in result.top_predictions %}
-
-                <div class="prediction-row">
-
-                    <span>{{ item.animal }}</span>
-
-                    <span>{{ item.confidence }}%</span>
-
-                </div>
-
-                <div class="mini-progress">
-
-                    <div
-                        class="mini-progress-fill"
-                        style="width: {{ item.confidence }}%"
-                    ></div>
-
-                </div>
-
-            {% endfor %}
-
-        </div>
-        
-        <!-- AI Analysis -->
+        <!-- AI ANALYSIS -->
         {% if gradcam_path or ela_path %}
 
             <section class="analysis-wrapper">
@@ -219,7 +236,20 @@
 
                 <div class="analysis-grid">
 
-                    <!-- GradCAM -->
+                    <!-- ORIGINAL IMAGE -->
+                    <div class="analysis-card">
+
+                        <h3>Original Image</h3>
+
+                        <img
+                            src="{{ image_path }}"
+                            class="analysis-image"
+                        >
+
+                    </div>
+
+
+                    <!-- GRADCAM -->
                     {% if gradcam_path %}
 
                         <div class="analysis-card">
@@ -246,7 +276,7 @@
                     <!-- ELA -->
                     {% if ela_path %}
 
-                        <div class="analysis-card">
+                        <div class="analysis-card full-width">
 
                             <h3>ELA Analysis</h3>
 
@@ -275,24 +305,7 @@
     </main>
 
 
-    <!-- Loading Overlay -->
-    <div id="loading-overlay">
-
-        <div class="loader-card">
-
-            <div class="spinner"></div>
-
-            <h2>Analyzing Image...</h2>
-
-            <p id="loading-text">
-                Running neural network...
-            </p>
-
-        </div>
-
-    </div>
-
-    <!-- LOADING OVERLAY -->
+    <!-- ADVANCED AI LOADING OVERLAY -->
 
     <div id="loading-overlay">
 
@@ -303,8 +316,11 @@
             <h2>AI Processing</h2>
 
             <p id="loading-text">
+
                 Uploading image...
+
             </p>
+
 
             <!-- Progress -->
 
@@ -314,28 +330,39 @@
 
             </div>
 
-            <!-- Step List -->
+
+            <!-- AI Steps -->
 
             <div class="ai-steps">
 
                 <div class="ai-step" id="step-1">
+
                     Uploading image
+
                 </div>
 
                 <div class="ai-step" id="step-2">
+
                     Running neural network
+
                 </div>
 
                 <div class="ai-step" id="step-3">
+
                     Generating attention map
+
                 </div>
 
                 <div class="ai-step" id="step-4">
+
                     Running ELA analysis
+
                 </div>
 
                 <div class="ai-step" id="step-5">
+
                     Finalizing result
+
                 </div>
 
             </div>
@@ -344,8 +371,13 @@
 
     </div>
 
-    <!-- javaScript runner -->
+
+    <button id="theme-toggle">Toggle Theme</button>
+
+    <!-- JavaScript -->
+
     <script src="{{ url_for('static', filename='js.js') }}"></script>
+
 </body>
 
 </html>
