@@ -15,7 +15,7 @@ Home
 """
 
 import os
-
+import time
 from flask import Blueprint, render_template, request
 from services.ela_service import generate_ela
 from services.prediction_service import predict_animal
@@ -75,6 +75,8 @@ def predict():
 
     # Browser image path
     image_url = f"/static/uploads/{image.filename}"
+
+    time.sleep(5)
 
     # AI prediction
     result = predict_animal(image_path)

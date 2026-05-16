@@ -264,6 +264,60 @@
 
     </div>
 
+    <!-- LOADING OVERLAY -->
+
+<div id="loading-overlay">
+
+    <div class="loader-card">
+
+        <div class="spinner"></div>
+
+        <h2>AI Processing</h2>
+
+        <p id="loading-text">
+            Uploading image...
+        </p>
+
+        <!-- Progress -->
+
+        <div class="ai-progress-container">
+
+            <div id="ai-progress-bar"></div>
+
+        </div>
+
+        <!-- Step List -->
+
+        <div class="ai-steps">
+
+            <div class="ai-step" id="step-1">
+                Uploading image
+            </div>
+
+            <div class="ai-step" id="step-2">
+                Running neural network
+            </div>
+
+            <div class="ai-step" id="step-3">
+                Generating attention map
+            </div>
+
+            <div class="ai-step" id="step-4">
+                Running ELA analysis
+            </div>
+
+            <div class="ai-step" id="step-5">
+                Finalizing result
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js.js') }}"></script>
+
     <!-- javaScript runner -->
     <script src="{{ url_for('static', filename='js.js') }}"></script>
 </body>

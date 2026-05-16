@@ -63,24 +63,75 @@ function showPreview(file) {
 const uploadForm = document.getElementById("upload-form");
 const loadingOverlay = document.getElementById("loading-overlay");
 const loadingText = document.getElementById("loading-text");
-
+const progressBar = document.getElementById("ai-progress-bar");
 
 uploadForm.addEventListener("submit", () => {
-    loadingOverlay.style.display = "flex";
-    const messages = [
 
-        "Running neural network...",
-        "Generating attention map...",
-        "Running ELA analysis...",
-        "Preparing AI results..."
+    loadingOverlay.style.display = "flex";
+
+    const steps = [
+
+        {
+            text: "Uploading image...",
+            progress: 20,
+            step: "step-1"
+        },
+
+        {
+            text: "Running neural network...",
+            progress: 40,
+            step: "step-2"
+        },
+
+        {
+            text: "Generating attention map...",
+            progress: 65,
+            step: "step-3"
+        },
+
+        {
+            text: "Running ELA analysis...",
+            progress: 85,
+            step: "step-4"
+        },
+
+        {
+            text: "Finalizing AI result...",
+            progress: 100,
+            step: "step-5"
+        }
     ];
 
-    let index = 0;
 
-    setInterval(() => {
+    let current = 0;
 
-        index++;
-        if (index >= messages.length) {index = 0;}
-        loadingText.innerText = messages[index];}, 1800);
 
-        });
+    function runStep() {
+
+        if (current >= steps.length) {
+            return;
+        }
+
+        const data = steps[current];
+        loadingText.innerText = data.text;
+        progressBar.style.width = data.progress + "%";
+
+        document
+            .querySelectorAll(".ai-step")
+            .forEach((step) => {
+
+                step.classList.remove("active");
+            });
+
+        document
+            .getElementById(data.step)
+            .classList.add("active");
+
+        current++;
+
+        setTimeout(runStep, 1400);
+    }
+
+    runStep();
+
+});
