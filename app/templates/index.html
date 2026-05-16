@@ -26,6 +26,16 @@
                 </section>
             {% endif %}
 
+            {% if image_data %}
+            <section class="preview">
+                <img 
+                src="data:{{ image_mime }};base64,{{ image_data }}"
+                alt="Uploaded image"
+                width="300"
+                >
+            </section>
+            {% endif %}
+
             {% if predicted_class %}
                 <section class="result">
                     <h2>Result</h2>
