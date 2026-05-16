@@ -43,25 +43,41 @@
         <!-- Upload Card -->
         <section class="upload-card">
 
-            <h2>Upload Animal Image</h2>
-
             <form
                 action="/predict"
                 method="POST"
                 enctype="multipart/form-data"
+                id="upload-form"
             >
 
-                <input
-                    type="file"
-                    name="file"
-                    accept="image/*"
-                    required
+                <label class="drop-zone" id="drop-zone">
+
+                    <input
+                        type="file"
+                        name="file"
+                        accept="image/*"
+                        required
+                        id="file-input"
+                        hidden
+                    >
+
+                    <div class="upload-content">
+
+                        <h3>Drop image here</h3>
+
+                        <p>or click to browse</p>
+
+                    </div>
+
+                </label>
+
+                <img
+                    id="preview-image"
+                    class="preview-image"
                 >
 
                 <button type="submit">
-
-                    Upload & Analyze
-
+                    Analyze Image
                 </button>
 
             </form>
@@ -228,7 +244,7 @@
         {% endif %}
 
     </main>
-
+<script src="{{ url_for('static', filename='js.js') }}"></script>
 </body>
 
 </html>
