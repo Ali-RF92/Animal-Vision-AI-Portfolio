@@ -250,7 +250,6 @@ python app.py
 
 Detta projekt är utvecklat för utbildningsändamål.
 
-
 ---------------------------
 last version:
 ## Animal AI Vision — Features & Improvements
