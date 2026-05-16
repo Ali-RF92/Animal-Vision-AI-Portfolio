@@ -1,27 +1,58 @@
+<!-- index.html -->
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Animal Image Classifier</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Animal AI Vision</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
 </head>
+
 <body>
 
-    <main class="container">
-        <header>
-            <h1>Animal Image Classifier</h1>
-            <p>Upload an image and let ML guess the animal</p>
+    <!-- Background Glow -->
+    <div class="background-glow"></div>
+
+    <main class="dashboard">
+
+        <!-- Hero Section -->
+        <header class="hero">
+
+            <h1>Animal AI Vision</h1>
+
+            <p>
+                Deep Learning + Explainable AI Dashboard
+            </p>
+
         </header>
 
-        <section class="upload-image">
 
-            <section class="upload-image">
+        <!-- Upload Card -->
+        <section class="upload-card">
 
-                <form
-                    action="/predict"
-                    method="POST"
-                    enctype="multipart/form-data"
+            <form
+                action="/predict"
+                method="POST"
+                enctype="multipart/form-data"
+                id="upload-form"
+            >
+
+                <label
+                    class="drop-zone"
+                    id="drop-zone"
                 >
 
                     <input
@@ -29,71 +60,324 @@
                         name="file"
                         accept="image/*"
                         required
+                        id="file-input"
+                        hidden
                     >
 
-                    <button type="submit">
-                        Upload
-                    </button>
+                    <div class="upload-content">
 
-                </form>
+                        <h3>Drop image here</h3>
 
-            </section>
+                        <p>
+                            or click to browse
+                        </p>
 
+                    </div>
+
+                </label>
+
+                <!-- Preview Image -->
+                <img
+                    id="preview-image"
+                    class="preview-image"
+                >
+
+                <button type="submit">
+
+                    Analyze Image
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- RESULT SECTION -->
         {% if result %}
 
             {% if result.success %}
-                <section class="result">
+
+                <section class="prediction-card">
+
                     <h2>Prediction Result</h2>
-                    <p>
-                        Animal:
-                        <strong>{{ result.animal }}</strong>
-                    </p>
 
-                    <p>
-                        Confidence:
-                        <strong>{{ result.confidence }}%</strong>
-                    </p>
+                    <!-- Prediction -->
+                    <div class="prediction-info">
 
-                    <img
-                        src="{{ image_path }}"
-                        width="300"
-                    >
+                        <p>
+
+                            Animal:
+
+                            <span class="animal-name">
+
+                                {{ result.animal }}
+
+                            </span>
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- Confidence -->
+                    <div class="confidence-section">
+
+                        <p>
+
+                            Confidence:
+
+                            <strong>
+
+                                {{ result.confidence }}%
+
+                            </strong>
+
+                        </p>
+
+                        <!-- Main Progress -->
+                        <div class="progress-container">
+
+                            <div
+                                class="progress-bar"
+                                data-width="{{ result.confidence }}"
+                            >
+
+                                {{ result.confidence }}%
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TOP 3 PREDICTIONS -->
+                    <div class="top-predictions">
+
+                        <h3>Top AI Predictions</h3>
+
+                        {% for item in result.top_predictions %}
+
+                            <div class="prediction-row">
+
+                                <span>
+
+                                    {{ item.animal }}
+
+                                </span>
+
+                                <span>
+
+                                    {{ item.confidence }}%
+
+                                </span>
+
+                            </div>
+
+                            <div class="mini-progress">
+
+                                <div
+                                    class="mini-progress-fill"
+                                    style="width: {{ item.confidence }}%"
+                                ></div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- Original Image -->
+                    <div class="image-section">
+
+                        <h3>Uploaded Image</h3>
+
+                        <img
+                            src="{{ image_path }}"
+                            class="main-image"
+                        >
+
+                    </div>
+
                 </section>
 
             {% else %}
-                <section class="result">
+
+                <!-- Error Card -->
+                <section class="prediction-card error-card">
+
+                    <h2>Error</h2>
+
                     <p>
-                        Error:
+
                         {{ result.error }}
+
                     </p>
+
                 </section>
+
             {% endif %}
-            
-        {% endif %}
-
-        {% if gradcam_path %}
-
-            <h3>AI Attention Map</h3>
-
-            <img
-                src="{{ gradcam_path }}"
-                width="300"
-            >
 
         {% endif %}
 
-        {% if ela_path %}
 
-            <h3>ELA Analysis</h3>
+        <!-- AI ANALYSIS -->
+        {% if gradcam_path or ela_path %}
 
-            <img
-                src="{{ ela_path }}"
-                width="700"
-            >
+            <section class="analysis-wrapper">
+
+                <h2 class="analysis-title">
+
+                    AI Explainability Analysis
+
+                </h2>
+
+                <div class="analysis-grid">
+
+                    <!-- ORIGINAL IMAGE -->
+                    <div class="analysis-card">
+
+                        <h3>Original Image</h3>
+
+                        <img
+                            src="{{ image_path }}"
+                            class="analysis-image"
+                        >
+
+                    </div>
+
+
+                    <!-- GRADCAM -->
+                    {% if gradcam_path %}
+
+                        <div class="analysis-card">
+
+                            <h3>AI Attention Map</h3>
+
+                            <img
+                                src="{{ gradcam_path }}"
+                                class="analysis-image"
+                            >
+
+                            <p class="analysis-description">
+
+                                Shows where the neural network focused
+                                while classifying the image.
+
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+
+                    <!-- ELA -->
+                    {% if ela_path %}
+
+                        <div class="analysis-card full-width">
+
+                            <h3>ELA Analysis</h3>
+
+                            <img
+                                src="{{ ela_path }}"
+                                class="analysis-image"
+                            >
+
+                            <p class="analysis-description">
+
+                                Error Level Analysis visualization
+                                of image compression patterns.
+
+                            </p>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
 
         {% endif %}
 
     </main>
-    
+
+
+    <!-- ADVANCED AI LOADING OVERLAY -->
+
+    <div id="loading-overlay">
+
+        <div class="loader-card">
+
+            <div class="spinner"></div>
+
+            <h2>AI Processing</h2>
+
+            <p id="loading-text">
+
+                Uploading image...
+
+            </p>
+
+
+            <!-- Progress -->
+
+            <div class="ai-progress-container">
+
+                <div id="ai-progress-bar"></div>
+
+            </div>
+
+
+            <!-- AI Steps -->
+
+            <div class="ai-steps">
+
+                <div class="ai-step" id="step-1">
+
+                    Uploading image
+
+                </div>
+
+                <div class="ai-step" id="step-2">
+
+                    Running neural network
+
+                </div>
+
+                <div class="ai-step" id="step-3">
+
+                    Generating attention map
+
+                </div>
+
+                <div class="ai-step" id="step-4">
+
+                    Running ELA analysis
+
+                </div>
+
+                <div class="ai-step" id="step-5">
+
+                    Finalizing result
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <button id="theme-toggle">Toggle Theme</button>
+
+    <!-- JavaScript -->
+
+    <script src="{{ url_for('static', filename='js.js') }}"></script>
+
 </body>
+
 </html>

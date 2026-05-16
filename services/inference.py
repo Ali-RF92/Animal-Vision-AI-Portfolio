@@ -11,7 +11,7 @@ It makes Flask faster
 """
 import tensorflow as tf
 import numpy as np
-from tensorflow.keras.preprocessing import image
+from tensorflow.keras.preprocessing import image # type: ignore
 
 
 MODEL_PATH = "ml/model/mobilenet_model.keras"
@@ -54,17 +54,34 @@ def predict_image(image_path):
 
     img_array = img_array / 255.0
 
+    # Predict
+    predictions = model.predict(img_array)[0]
 
-    predictions = model.predict(img_array)
+    # Get top 3 predictions
+    top_indices = predictions.argsort()[-3:][::-1]
 
-    predicted_index = np.argmax(predictions[0])
+    # Best prediction
+    predicted_index = top_indices[0]
 
     predicted_class = class_names[predicted_index]
 
-    confidence = float(predictions[0][predicted_index])
+    confidence = float(predictions[predicted_index])
 
+    # Create top predictions list
+    top_predictions = []
+
+    for idx in top_indices:
+
+        top_predictions.append({
+            "animal": class_names[idx],
+            "confidence": round(
+                float(predictions[idx]) * 100,
+                2
+            )
+        })
 
     return {
         "class": predicted_class,
-        "confidence": round(confidence * 100, 2)
+        "confidence": round(confidence * 100, 2),
+        "top_predictions": top_predictions
     }
