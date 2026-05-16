@@ -9,6 +9,7 @@ Because:
     - Later the API becomes easier
 
 """
+
 def predict_animal(image_path):
 
     try:
@@ -18,7 +19,8 @@ def predict_animal(image_path):
         return {
             "success": True,
             "animal": result["class"],
-            "confidence": result["confidence"]
+            "confidence": result["confidence"],
+            "top_predictions": result["top_predictions"]
         }
 
     except Exception as e:

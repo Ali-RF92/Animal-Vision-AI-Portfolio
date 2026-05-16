@@ -65,6 +65,7 @@ const loadingOverlay = document.getElementById("loading-overlay");
 const loadingText = document.getElementById("loading-text");
 const progressBar = document.getElementById("ai-progress-bar");
 
+
 uploadForm.addEventListener("submit", () => {
 
     loadingOverlay.style.display = "flex";
@@ -113,7 +114,9 @@ uploadForm.addEventListener("submit", () => {
         }
 
         const data = steps[current];
+
         loadingText.innerText = data.text;
+
         progressBar.style.width = data.progress + "%";
 
         document

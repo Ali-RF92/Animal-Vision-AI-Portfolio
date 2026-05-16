@@ -394,11 +394,12 @@ button:hover {
     transform: scale(1.02);
 }
 
-/* LOADING OVERLAY */
+/* ADVANCED AI LOADING OVERLAY */
 
 #loading-overlay {
 
     position: fixed;
+
     top: 0;
     left: 0;
     width: 100%;
@@ -443,9 +444,4 @@ button:hover {
 
     width: 70px;
     height: 70px;
-    margin: auto;
-    border-radius: 50%;
-    border: 6px solid rgba(255,255,255,0.12);
-    border-top: 6px solid #6ea8ff;
-    animation: spin 1s linear infinite;
 }
