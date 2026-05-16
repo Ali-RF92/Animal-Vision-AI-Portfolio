@@ -177,7 +177,35 @@
 
         {% endif %}
 
+        <!-- TOP 3 PREDICTIONS -->
 
+        <div class="top-predictions">
+
+            <h3>Top AI Predictions</h3>
+
+            {% for item in result.top_predictions %}
+
+                <div class="prediction-row">
+
+                    <span>{{ item.animal }}</span>
+
+                    <span>{{ item.confidence }}%</span>
+
+                </div>
+
+                <div class="mini-progress">
+
+                    <div
+                        class="mini-progress-fill"
+                        style="width: {{ item.confidence }}%"
+                    ></div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+        
         <!-- AI Analysis -->
         {% if gradcam_path or ela_path %}
 
