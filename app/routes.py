@@ -37,30 +37,6 @@ def index():
 
 @main_bp.route("/predict", methods=["POST"])
 def predict():
-<<<<<<< HEAD
-    uploaded_image = request.files.get("file")
-
-    if not uploaded_image:
-        return render_template("index.html", error="No file uploaded")
-
-    if not uploaded_image.mimetype.startswith("image/"):
-        return render_template("index.html", error="Invalid file type")
-
-    image_bytes = uploaded_image.read()
-    encoded_image = base64.b64encode(image_bytes).decode("utf-8")
-    image_mime = uploaded_image.mimetype
-
-    uploaded_image.seek(0)
-
-    result = predict_image(uploaded_image)
-
-    return render_template(
-        "index.html",
-        predicted_class=result["class"],
-        confidence=result["confidence"],
-        image_data=encoded_image,
-        image_mime=image_mime
-=======
 
     image = request.files.get("file")
 
@@ -115,5 +91,4 @@ def predict():
         image_path=image_url,
         gradcam_path=gradcam_url,
         ela_path=ela_url
->>>>>>> feature/fine-tuning
     )
