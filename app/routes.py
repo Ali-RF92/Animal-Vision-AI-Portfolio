@@ -67,12 +67,10 @@ def predict():
 
     # Save uploaded image
     image_path = os.path.join(UPLOAD_FOLDER, image.filename)  # type: ignore
-
     image.save(image_path)
 
     # Browser image path
     image_url = f"/static/uploads/{image.filename}"
-
     time.sleep(5)
 
     # AI prediction
