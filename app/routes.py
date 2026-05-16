@@ -66,10 +66,7 @@ def predict():
     os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
     # Save uploaded image
-    image_path = os.path.join(
-        UPLOAD_FOLDER,
-        image.filename
-    )
+    image_path = os.path.join(UPLOAD_FOLDER, image.filename)  # type: ignore
 
     image.save(image_path)
 

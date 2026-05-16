@@ -11,7 +11,7 @@ It makes Flask faster
 """
 import tensorflow as tf
 import numpy as np
-from tensorflow.keras.preprocessing import image
+from tensorflow.keras.preprocessing import image # type: ignore
 
 
 MODEL_PATH = "ml/model/mobilenet_model.keras"
