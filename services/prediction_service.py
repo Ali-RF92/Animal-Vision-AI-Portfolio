@@ -1,36 +1,29 @@
-import json
-from PIL import Image
-import numpy as np
-from tensorflow.keras.models import load_model
-from ml.src.config import MODELS_DIR, IMAGE_SIZE
+from services.inference import predict_image
 
+"""
+Why did we build a service layer?
 
-MODEL_PATH = MODELS_DIR / "mobilenet_model.keras"
-CLASS_PATH = MODELS_DIR / "class_indices.json"
+Because:
+    - Flask doesn't connect directly to ML
+    - The architecture is cleaner
+    - Later the API becomes easier
 
+"""
+def predict_animal(image_path):
 
-# Load once (important)
-model = load_model(MODEL_PATH)
+    try:
 
-with open(CLASS_PATH, "r") as file:
-    class_indices = json.load(file)
+        result = predict_image(image_path)
 
-index_to_class = {index: class_name for class_name, index in class_indices.items()}
+        return {
+            "success": True,
+            "animal": result["class"],
+            "confidence": result["confidence"]
+        }
 
+    except Exception as e:
 
-def predict_image(uploaded_file):
-    image = Image.open(uploaded_file).convert("RGB")
-    image = image.resize(IMAGE_SIZE)
-
-    image_array = np.array(image) / 255.0
-    image_array = np.expand_dims(image_array, axis=0)
-
-    predictions = model.predict(image_array)
-
-    predicted_index = int(np.argmax(predictions[0]))
-    confidence = float(np.max(predictions[0])) * 100
-
-    return {
-        "class": index_to_class[predicted_index],
-        "confidence": round(confidence, 2)
-    }
+        return {
+            "success": False,
+            "error": str(e)
+        }

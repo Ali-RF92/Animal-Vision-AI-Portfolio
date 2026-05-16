@@ -13,36 +13,85 @@
             <h1>Animal Image Classifier</h1>
             <p>Upload an image and let ML guess the animal</p>
         </header>
+
+        <section class="upload-image">
+
             <section class="upload-image">
-                <form action="/predict" method="post" enctype="multipart/form-data">
-                    <input type="file" name="file" accept="image/*" required>
-                    <button type="submit">Upload</button>
-                </form>
-            </section>
 
-            {% if error %}
-                <section class="error">
-                    <p>{{ error }}</p>
-                </section>
-            {% endif %}
-
-            {% if image_data %}
-            <section class="preview">
-                <img 
-                src="data:{{ image_mime }};base64,{{ image_data }}"
-                alt="Uploaded image"
-                width="300"
+                <form
+                    action="/predict"
+                    method="POST"
+                    enctype="multipart/form-data"
                 >
-            </section>
-            {% endif %}
 
-            {% if predicted_class %}
+                    <input
+                        type="file"
+                        name="file"
+                        accept="image/*"
+                        required
+                    >
+
+                    <button type="submit">
+                        Upload
+                    </button>
+
+                </form>
+
+            </section>
+
+        {% if result %}
+
+            {% if result.success %}
                 <section class="result">
-                    <h2>Result</h2>
-                    <p>Animal: {{ predicted_class }}</p>
-                    <p>Confidence: {{ confidence }}</p>
+                    <h2>Prediction Result</h2>
+                    <p>
+                        Animal:
+                        <strong>{{ result.animal }}</strong>
+                    </p>
+
+                    <p>
+                        Confidence:
+                        <strong>{{ result.confidence }}%</strong>
+                    </p>
+
+                    <img
+                        src="{{ image_path }}"
+                        width="300"
+                    >
+                </section>
+
+            {% else %}
+                <section class="result">
+                    <p>
+                        Error:
+                        {{ result.error }}
+                    </p>
                 </section>
             {% endif %}
+            
+        {% endif %}
+
+        {% if gradcam_path %}
+
+            <h3>AI Attention Map</h3>
+
+            <img
+                src="{{ gradcam_path }}"
+                width="300"
+            >
+
+        {% endif %}
+
+        {% if ela_path %}
+
+            <h3>ELA Analysis</h3>
+
+            <img
+                src="{{ ela_path }}"
+                width="700"
+            >
+
+        {% endif %}
 
     </main>
     
