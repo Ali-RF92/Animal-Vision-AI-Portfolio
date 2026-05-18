@@ -9,29 +9,33 @@ It improves performance
 It makes Flask faster
 
 """
+import json
+from pathlib import Path
+
 import tensorflow as tf
 import numpy as np
-from tensorflow.keras.preprocessing import image # type: ignore
+from tensorflow.keras.preprocessing import image
 
 
-MODEL_PATH = "ml/model/mobilenet_model.keras"
+BASE_DIR = Path(__file__).resolve().parents[1]
+
+MODEL_PATH = BASE_DIR / "ml" / "models" / "mobilenet_model.keras"
+CLASS_INDEX_PATH = BASE_DIR / "ml" / "models" / "class_indices.json"
 
 IMG_HEIGHT = 224
 IMG_WIDTH = 224
 
 
-class_names = [
-    "butterfly",
-    "cat",
-    "chicken",
-    "cow",
-    "dog",
-    "elephant",
-    "horse",
-    "sheep",
-    "spider",
-    "squirrel"
-]
+# Load class names dynamically
+with open(CLASS_INDEX_PATH, "r") as f:
+    class_indices = json.load(f)
+
+# Reverse dictionary:
+# {"lion":0} -> {0:"lion"}
+class_names = {
+    value: key
+    for key, value in class_indices.items()
+}
 
 
 # Load model once

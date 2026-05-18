@@ -40,8 +40,6 @@ train_data = train_generator.flow_from_directory(
 
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
 
-with open(MODELS_DIR / "class_indices.json", "w") as f:
-    json.dump(train_data.class_indices, f)
     
 
 val_data = val_generator.flow_from_directory(
@@ -105,7 +103,8 @@ early_stop = EarlyStopping(
 checkpoint = ModelCheckpoint(
     MODELS_DIR / "mobilenet_model.keras",
     monitor='val_loss',
-    save_best_only=True
+    save_best_only=True,
+    mode = "min"
 )
 
 
@@ -117,6 +116,8 @@ history = model.fit(
     callbacks=[early_stop, checkpoint]
 )
 
+with open(MODELS_DIR / "class_indices.json", "w") as f:
+    json.dump(train_data.class_indices, f, indent=4)
 print("Best model saved successfully.")
 
 
