@@ -9,7 +9,7 @@ from sklearn.metrics import confusion_matrix
 from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.image import ImageDataGenerator
 
-from config import TEST_DIR, MODELS_DIR, IMAGE_SIZE, BATCH_SIZE, MODELS_DIR
+from config import TEST_DIR, MODELS_DIR, IMAGE_SIZE, BATCH_SIZE
 
 
 # Test dataset generator
@@ -33,11 +33,14 @@ print("Model loaded successfully.")
 
 
 #  Accuracy
+test_data.reset()
 cnn_loss, cnn_accuracy = cnn_model.evaluate(test_data)
 
-test_data.reset()  # Reset generator for second evaluation
 
+test_data.reset()  # Reset generator for second evaluation
 mobilenet_loss, mobilenet_accuracy = mobilenet_model.evaluate(test_data)
+test_data.reset()
+
 
 print("\nAccuracy in CNN model:")
 print("Test loss:", cnn_loss)
