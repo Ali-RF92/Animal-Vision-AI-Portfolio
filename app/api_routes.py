@@ -1,16 +1,17 @@
 from flask import Blueprint, request, jsonify
 import os
-
+import uuid
 from services.prediction_service import predict_animal
 from services.gradcam_service import generate_gradcam
 from services.ela_service import generate_ela
+
 
 api_bp = Blueprint("api", __name__)
 
 UPLOAD_FOLDER = "app/static/uploads"
 
 
-@api_bp.route("/api/predict", methods=["POST"])
+@api_bp.route("/api/v1/predict", methods=["POST"])
 def api_predict():
 
     image = request.files.get("file")
@@ -29,9 +30,11 @@ def api_predict():
 
     os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
+    filename = f"{uuid.uuid4()}.jpg"
+
     image_path = os.path.join(
         UPLOAD_FOLDER,
-        image.filename
+        filename
     )
 
     image.save(image_path)
@@ -47,5 +50,5 @@ def api_predict():
         "prediction": result,
         "gradcam": gradcam_url,
         "ela": ela_url,
-        "uploaded_image": image.filename
+        "uploaded_image": filename
     })
