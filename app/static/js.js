@@ -140,6 +140,132 @@ uploadForm.addEventListener("submit", () => {
 });
 
 
+/* CAMERA FUNCTIONALITY */
+
+const cameraVideo = document.getElementById("camera-video");
+
+const cameraCanvas = document.getElementById("camera-canvas");
+
+const startCameraBtn = document.getElementById("start-camera-btn");
+
+const captureBtn = document.getElementById("capture-btn");
+
+
+let cameraStream = null;
+
+
+// OPEN CAMERA
+startCameraBtn.addEventListener("click", async () => {
+
+    try {
+
+        cameraStream = await navigator
+            .mediaDevices
+            .getUserMedia({
+                video: true
+            });
+
+        cameraVideo.srcObject = cameraStream;
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Camera access failed:",
+            error
+        );
+
+        alert(
+            "Could not access webcam."
+        );
+    }
+});
+
+
+// CAPTURE IMAGE
+captureBtn.addEventListener("click", async () => {
+
+    if (!cameraStream) {
+
+        alert("Please open camera first.");
+
+        return;
+    }
+
+    const context = cameraCanvas.getContext("2d");
+
+    cameraCanvas.width = cameraVideo.videoWidth;
+
+    cameraCanvas.height = cameraVideo.videoHeight;
+
+    context.drawImage(
+        cameraVideo,
+        0,
+        0,
+        cameraCanvas.width,
+        cameraCanvas.height
+    );
+
+    cameraCanvas.toBlob(
+        async (blob) => {
+
+            const formData = new FormData();
+
+            formData.append(
+                "file",
+                blob,
+                "camera_capture.jpg"
+            );
+
+            try {
+
+                loadingOverlay.style.display = "flex";
+
+                const response = await fetch(
+                    "/api/v1/predict",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+                const data = await response.json();
+
+                console.log(
+                    "Prediction Result:",
+                    data
+                );
+
+                alert(
+                    `Prediction: ${data.prediction.animal}`
+                );
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Prediction failed:",
+                    error
+                );
+
+                alert(
+                    "Prediction failed."
+                );
+            }
+
+            finally {
+
+                loadingOverlay.style.display = "none";
+            }
+
+        },
+        "image/jpeg"
+    );
+});
+
+
 const themeToggle = document.getElementById("theme-toggle");
 
 themeToggle.addEventListener("click", () => {
