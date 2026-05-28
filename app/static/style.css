@@ -526,3 +526,60 @@ button:hover {
 
     color: #111827;
 }
+
+
+/* CAMERA SECTION */
+
+.camera-card {
+
+    margin-top: 40px;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    backdrop-filter: blur(10px);
+
+    text-align: center;
+}
+
+
+#camera-video {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    border-radius: 20px;
+
+    margin-top: 20px;
+}
+
+
+.camera-buttons {
+
+    margin-top: 20px;
+
+    display: flex;
+
+    gap: 20px;
+
+    justify-content: center;
+}
+
+
+.camera-buttons button {
+
+    padding: 12px 24px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+}
+
