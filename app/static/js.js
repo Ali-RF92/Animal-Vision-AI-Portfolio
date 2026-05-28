@@ -223,6 +223,12 @@ const topPredictionsContainer = document.getElementById(
 );
 
 
+const gradcamOverlay = document.getElementById(
+    "gradcam-overlay"
+);
+
+
+
 /* OPEN CAMERA*/
 
 startCameraBtn.addEventListener("click", async () => {
@@ -425,6 +431,15 @@ captureBtn.addEventListener("click", async () => {
                         `;
                     }
                 );
+
+                
+                /* UPDATE GRADCAM OVERLAY */
+
+                if (data.gradcam) {
+
+                    gradcamOverlay.src =
+                        data.gradcam + "?t=" + new Date().getTime();
+                }
 
 
                 /* FINISH LOADING */
