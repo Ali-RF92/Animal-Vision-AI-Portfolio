@@ -92,6 +92,44 @@
 
         </section>
 
+        
+        <!-- CAMERA SECTION -->
+        <section class="camera-card">
+
+            <h2>Live Camera</h2>
+
+            <video
+                id="camera-video"
+                autoplay
+                playsinline
+            ></video>
+
+            <canvas
+                id="camera-canvas"
+                style="display: none;"
+            ></canvas>
+
+            <div class="camera-buttons">
+
+                <button
+                    type="button"
+                    id="start-camera-btn"
+                >
+                    Open Camera
+                </button>
+
+                <button
+                    type="button"
+                    id="capture-btn"
+                >
+                    Capture & Predict
+                </button>
+
+            </div>
+
+        </section>
+
+
 
         <!-- RESULT SECTION -->
         {% if result %}
