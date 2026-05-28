@@ -36,7 +36,7 @@
             <p>
                 Deep Learning + Explainable AI Dashboard
             </p>
-
+            <button id="theme-toggle">Toggle Theme</button>
         </header>
 
 
@@ -92,17 +92,38 @@
 
         </section>
 
-        
+    
         <!-- CAMERA SECTION -->
+
         <section class="camera-card">
 
             <h2>Live Camera</h2>
 
-            <video
-                id="camera-video"
-                autoplay
-                playsinline
-            ></video>
+            <div class="camera-wrapper">
+
+                <video
+                    id="camera-video"
+                    autoplay
+                    playsinline
+                ></video>
+
+                <!-- AI DETECTION BOX -->
+
+                <div class="detection-overlay">
+
+                    <div class="detection-box">
+
+                        <span>
+
+                            Place animal here
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
 
             <canvas
                 id="camera-canvas"
@@ -110,7 +131,14 @@
             ></canvas>
 
             <div class="camera-buttons">
-                
+
+                <button
+                    type="button"
+                    id="start-camera-btn"
+                >
+                    Open Camera
+                </button>
+
                 <button
                     type="button"
                     id="start-auto-btn"
@@ -127,13 +155,6 @@
 
                 <button
                     type="button"
-                    id="start-camera-btn"
-                >
-                    Open Camera
-                </button>
-
-                <button
-                    type="button"
                     id="capture-btn"
                 >
                     Capture & Predict
@@ -142,6 +163,8 @@
             </div>
 
         </section>
+
+
 
         
         <!-- LIVE CAMERA RESULT -->
@@ -499,7 +522,7 @@
     </div>
 
 
-    <button id="theme-toggle">Toggle Theme</button>
+    
 
     <!-- JavaScript -->
 

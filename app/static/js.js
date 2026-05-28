@@ -271,13 +271,54 @@ captureBtn.addEventListener("click", async () => {
 
     cameraCanvas.height = cameraVideo.videoHeight;
 
+    
+    /* SMART CENTER CROP */
+
+    // Original video dimensions
+    const videoWidth = cameraVideo.videoWidth;
+
+    const videoHeight = cameraVideo.videoHeight;
+
+
+    // Define crop size
+    const cropSize = Math.min(
+        videoWidth,
+        videoHeight
+    ) * 0.7;
+
+
+    // Center coordinates
+    const startX =
+        (videoWidth - cropSize) / 2;
+
+    const startY =
+        (videoHeight - cropSize) / 2;
+
+
+    // Output canvas size
+    cameraCanvas.width = 224;
+
+    cameraCanvas.height = 224;
+
+
+    // Draw cropped center area
     context.drawImage(
         cameraVideo,
+
+        // Source crop area
+        startX,
+        startY,
+        cropSize,
+        cropSize,
+
+        // Destination canvas
         0,
         0,
-        cameraCanvas.width,
-        cameraCanvas.height
+        224,
+        224
     );
+
+
 
     cameraCanvas.toBlob(
         async (blob) => {
@@ -460,13 +501,54 @@ async function captureAndPredict() {
 
     cameraCanvas.height = cameraVideo.videoHeight;
 
+    
+    /* SMART CENTER CROP */
+
+    // Original video dimensions
+    const videoWidth = cameraVideo.videoWidth;
+
+    const videoHeight = cameraVideo.videoHeight;
+
+
+    // Define crop size
+    const cropSize = Math.min(
+        videoWidth,
+        videoHeight
+    ) * 0.7;
+
+
+    // Center coordinates
+    const startX =
+        (videoWidth - cropSize) / 2;
+
+    const startY =
+        (videoHeight - cropSize) / 2;
+
+
+    // Output canvas size
+    cameraCanvas.width = 224;
+
+    cameraCanvas.height = 224;
+
+
+    // Draw cropped center area
     context.drawImage(
         cameraVideo,
+
+        // Source crop area
+        startX,
+        startY,
+        cropSize,
+        cropSize,
+
+        // Destination canvas
         0,
         0,
-        cameraCanvas.width,
-        cameraCanvas.height
+        224,
+        224
     );
+
+
 
     cameraCanvas.toBlob(
         async (blob) => {
