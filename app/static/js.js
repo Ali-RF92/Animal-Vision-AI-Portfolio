@@ -1,68 +1,97 @@
+
+/* PROGRESS BARS */
+
 document.querySelectorAll(".progress-bar").forEach((bar) => {
 
     const width = bar.dataset.width;
 
     bar.style.width = width + "%";
-
 });
 
 
+/* DRAG & DROP */
 
- /* Drag and Drop*/
 const dropZone = document.getElementById("drop-zone");
+
 const fileInput = document.getElementById("file-input");
+
 const previewImage = document.getElementById("preview-image");
 
 
 // CLICK TO SELECT
-dropZone.addEventListener("click", () => {fileInput.click();});
+dropZone.addEventListener("click", () => {
+
+    fileInput.click();
+});
 
 
 // FILE INPUT PREVIEW
-fileInput.addEventListener("change", () => {showPreview(fileInput.files[0]);});
+fileInput.addEventListener("change", () => {
+
+    showPreview(fileInput.files[0]);
+});
 
 
-// DRAG EVENTS
+// DRAG OVER
 dropZone.addEventListener("dragover", (e) => {
-                                                e.preventDefault();
-                                                dropZone.classList.add("dragging");
-                                                });
 
-dropZone.addEventListener("dragleave", () => {dropZone.classList.remove("dragging");});
+    e.preventDefault();
 
+    dropZone.classList.add("dragging");
+});
+
+
+// DRAG LEAVE
+dropZone.addEventListener("dragleave", () => {
+
+    dropZone.classList.remove("dragging");
+});
+
+
+// DROP
 dropZone.addEventListener("drop", (e) => {
-                                            e.preventDefault();
-                                            dropZone.classList.remove("dragging");
-                                            const file = e.dataTransfer.files[0];
-                                            if (!file) return;
-                                            fileInput.files = e.dataTransfer.files;
-                                            showPreview(file);
 
-                                        });
+    e.preventDefault();
 
+    dropZone.classList.remove("dragging");
+
+    const file = e.dataTransfer.files[0];
+
+    if (!file) return;
+
+    fileInput.files = e.dataTransfer.files;
+
+    showPreview(file);
+});
 
 
 // PREVIEW FUNCTION
 function showPreview(file) {
 
-    if (!file) return
-    const reader = new FileReader();
-    reader.onload = (e) => {
-        previewImage.src = e.target.result;
-        previewImage.style.display = "block";
+    if (!file) return;
 
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
+
+        previewImage.src = e.target.result;
+
+        previewImage.style.display = "block";
     };
 
     reader.readAsDataURL(file);
-
 }
 
 
 
-// LOADING OVERLAY
+/* LOADING OVERLAY */
+
 const uploadForm = document.getElementById("upload-form");
+
 const loadingOverlay = document.getElementById("loading-overlay");
+
 const loadingText = document.getElementById("loading-text");
+
 const progressBar = document.getElementById("ai-progress-bar");
 
 
@@ -103,13 +132,12 @@ uploadForm.addEventListener("submit", () => {
         }
     ];
 
-
     let current = 0;
-
 
     function runStep() {
 
         if (current >= steps.length) {
+
             return;
         }
 
@@ -136,8 +164,8 @@ uploadForm.addEventListener("submit", () => {
     }
 
     runStep();
-
 });
+
 
 
 /* CAMERA FUNCTIONALITY */
@@ -154,7 +182,35 @@ const captureBtn = document.getElementById("capture-btn");
 let cameraStream = null;
 
 
-// OPEN CAMERA
+/* CAMERA RESULT ELEMENTS */
+
+const resultCard = document.getElementById(
+    "camera-result-card"
+);
+
+const resultImage = document.getElementById(
+    "camera-result-image"
+);
+
+const animalName = document.getElementById(
+    "camera-animal-name"
+);
+
+const confidenceText = document.getElementById(
+    "camera-confidence"
+);
+
+const progressBarCamera = document.getElementById(
+    "camera-progress-bar"
+);
+
+const topPredictionsContainer = document.getElementById(
+    "camera-top-predictions"
+);
+
+
+/* OPEN CAMERA*/
+
 startCameraBtn.addEventListener("click", async () => {
 
     try {
@@ -166,7 +222,6 @@ startCameraBtn.addEventListener("click", async () => {
             });
 
         cameraVideo.srcObject = cameraStream;
-
     }
 
     catch (error) {
@@ -183,12 +238,15 @@ startCameraBtn.addEventListener("click", async () => {
 });
 
 
-// CAPTURE IMAGE
+/* CAPTURE & PREDICT*/
+
 captureBtn.addEventListener("click", async () => {
 
     if (!cameraStream) {
 
-        alert("Please open camera first.");
+        alert(
+            "Please open camera first."
+        );
 
         return;
     }
@@ -220,7 +278,17 @@ captureBtn.addEventListener("click", async () => {
 
             try {
 
+                /* SHOW LOADING */
+
                 loadingOverlay.style.display = "flex";
+
+                progressBar.style.width = "30%";
+
+                loadingText.innerText =
+                    "Running webcam AI prediction...";
+
+
+                /* SEND REQUEST */
 
                 const response = await fetch(
                     "/api/v1/predict",
@@ -237,10 +305,79 @@ captureBtn.addEventListener("click", async () => {
                     data
                 );
 
-                alert(
-                    `Prediction: ${data.prediction.animal}`
+
+                /* UPDATE RESULT CARD */
+
+                resultCard.style.display = "block";
+
+
+                /* CAPTURED IMAGE */
+
+                resultImage.src =
+                    URL.createObjectURL(blob);
+
+
+                /* PREDICTION */
+
+                animalName.innerText =
+                    data.prediction.animal;
+
+
+                /* CONFIDENCE */
+
+                confidenceText.innerText =
+                    data.prediction.confidence + "%";
+
+
+                /* MAIN PROGRESS BAR */
+
+                progressBarCamera.style.width =
+                    data.prediction.confidence + "%";
+
+                progressBarCamera.innerText =
+                    data.prediction.confidence + "%";
+
+
+                /* TOP PREDICTIONS */
+
+                topPredictionsContainer.innerHTML = "";
+
+                data.prediction.top_predictions.forEach(
+                    (item) => {
+
+                        topPredictionsContainer.innerHTML += `
+
+                            <div class="prediction-row">
+
+                                <span>
+                                    ${item.animal}
+                                </span>
+
+                                <span>
+                                    ${item.confidence}%
+                                </span>
+
+                            </div>
+
+                            <div class="mini-progress">
+
+                                <div
+                                    class="mini-progress-fill"
+                                    style="width:${item.confidence}%"
+                                ></div>
+
+                            </div>
+                        `;
+                    }
                 );
 
+
+                /* FINISH LOADING */
+
+                progressBar.style.width = "100%";
+
+                loadingText.innerText =
+                    "Prediction completed";
             }
 
             catch (error) {
@@ -257,7 +394,11 @@ captureBtn.addEventListener("click", async () => {
 
             finally {
 
-                loadingOverlay.style.display = "none";
+                setTimeout(() => {
+
+                    loadingOverlay.style.display = "none";
+
+                }, 600);
             }
 
         },
@@ -266,10 +407,17 @@ captureBtn.addEventListener("click", async () => {
 });
 
 
-const themeToggle = document.getElementById("theme-toggle");
+
+/* THEME TOGGLE */
+
+const themeToggle = document.getElementById(
+    "theme-toggle"
+);
 
 themeToggle.addEventListener("click", () => {
 
-    document.body.classList.toggle("light-mode");
-
+    document.body.classList.toggle(
+        "light-mode"
+    );
 });
+
