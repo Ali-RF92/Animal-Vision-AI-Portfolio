@@ -239,17 +239,31 @@ startCameraBtn.addEventListener("click", async () => {
 
     catch (error) {
 
-        console.error(
-            "Camera access failed:",
-            error
-        );
+        console.error(error);
 
         alert(
-            "Could not access webcam."
+            "Camera Error:\n\n" +
+            error.name +
+            "\n\n" +
+            error.message
         );
-    }
-});
 
+    }
+    
+    /*
+        catch (error) {
+
+            console.error(
+                "Camera access failed:",
+                error
+            );
+
+            alert(
+                "Could not access webcam."
+            );
+        }
+    });
+*/
 
 /* CAPTURE & PREDICT*/
 
