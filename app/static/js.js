@@ -1,4 +1,12 @@
+const cameraGradcamImage =
+    document.getElementById(
+        "camera-gradcam-image"
+    );
 
+const cameraElaImage =
+    document.getElementById(
+        "camera-ela-image"
+    );
 /* PROGRESS BARS */
 
 document.querySelectorAll(".progress-bar").forEach((bar) => {
@@ -351,6 +359,15 @@ captureBtn.addEventListener("click", async () => {
                     data
                 );
 
+                console.log(
+                    "GradCAM:",
+                    data.gradcam
+                );
+
+                console.log(
+                    "ELA:",
+                    data.ela
+                );
 
                 /* UPDATE RESULT CARD */
 
@@ -422,10 +439,25 @@ captureBtn.addEventListener("click", async () => {
 
                 if (data.gradcam) {
 
+                    const gradcamUrl =
+                        data.gradcam +
+                        "?t=" +
+                        new Date().getTime();
+
                     gradcamOverlay.src =
-                        data.gradcam + "?t=" + new Date().getTime();
+                        gradcamUrl;
+
+                    cameraGradcamImage.src =
+                        gradcamUrl;
                 }
 
+                if (data.ela) {
+
+                    cameraElaImage.src =
+                        data.ela +
+                        "?t=" +
+                        new Date().getTime();
+                }
 
                 /* FINISH LOADING */
 
