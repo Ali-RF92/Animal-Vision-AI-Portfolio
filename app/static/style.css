@@ -136,7 +136,15 @@ body {
     margin-bottom: 30px;
 }
 
+/* Upload Button Spacing */
 
+.upload-card button {
+
+    margin-top: 25px;
+
+    margin-bottom: 15px;
+
+}
 /* Form */
 
 form {
@@ -511,28 +519,46 @@ button:hover {
     background:
         linear-gradient(
             135deg,
-            #eef2ff,
-            #ffffff
+            #dbeafe,
+            #f8fafc
         );
 
     color: #111827;
 }
 
-.light-mode .card,
+.light-mode .upload-card,
+.light-mode .prediction-card,
 .light-mode .analysis-card,
-.light-mode .result-card {
+.light-mode .camera-card {
 
-    background: rgba(255,255,255,0.9);
+    background: white;
+
+    border: 1px solid rgba(0,0,0,0.08);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.08);
 
     color: #111827;
 }
 
+.light-mode .drop-zone {
 
+    background: #f8fafc;
+
+    border: 2px dashed #94a3b8;
+}
+
+.light-mode h2,
+.light-mode h3,
+.light-mode h4 {
+
+    color: #0f172a;
+}
 /* CAMERA SECTION */
 
 .camera-card {
 
-    margin-top: 40px;
+    margin-top: 50px;
 
     padding: 30px;
 
