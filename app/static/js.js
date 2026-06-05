@@ -222,48 +222,56 @@ const gradcamOverlay = document.getElementById(
 
 
 
-/* OPEN CAMERA*/
+/* OPEN CAMERA */
 
-startCameraBtn.addEventListener("click", async () => {
+startCameraBtn.addEventListener(
+    "click",
+    async () => {
 
-    try {
-
-        cameraStream = await navigator
-            .mediaDevices
-            .getUserMedia({
-                video: true
-            });
-
-        cameraVideo.srcObject = cameraStream;
-    }
-
-    catch (error) {
-
-        console.error(error);
-
-        alert(
-            "Camera Error:\n\n" +
-            error.name +
-            "\n\n" +
-            error.message
-        );
-
-    }
-    
-    /*
-        catch (error) {
-
-            console.error(
-                "Camera access failed:",
-                error
-            );
+        if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia
+        ) {
 
             alert(
-                "Could not access webcam."
+                "Camera access is not available.\n\n" +
+                "On iPhone, webcam access usually requires HTTPS."
             );
+
+            return;
         }
-    });
-*/
+
+        try {
+
+            cameraStream =
+                await navigator
+                    .mediaDevices
+                    .getUserMedia({
+                        video: {
+                            facingMode: "environment"
+                        }
+                    });
+
+            cameraVideo.srcObject =
+                cameraStream;
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            alert(
+                "Camera Error:\n\n" +
+                error.name +
+                "\n\n" +
+                error.message
+            );
+
+        }
+
+    }
+);
 
 /* CAPTURE & PREDICT*/
 
@@ -521,3 +529,4 @@ themeToggle.addEventListener("click", () => {
         "light-mode"
     );
 });
+
