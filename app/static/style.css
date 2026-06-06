@@ -1,8 +1,6 @@
 /* style.css */
 
-/* =========================
-   Root Variables
-========================= */
+/* Root Variables */
 
 :root {
     --primary-color: #0f766e;
@@ -29,9 +27,7 @@
 }
 
 
-/* =========================
-   Base
-========================= */
+/* Base */
 
 * {
     box-sizing: border-box;
@@ -60,9 +56,7 @@ body.light-mode {
 }
 
 
-/* =========================
-   Background Glow
-========================= */
+/* Background Glow*/
 
 .background-glow {
     position: fixed;
@@ -77,9 +71,7 @@ body.light-mode {
 }
 
 
-/* =========================
-   Header
-========================= */
+/* Header */
 
 .site-header {
     width: 100%;
@@ -158,9 +150,7 @@ body.light-mode {
 }
 
 
-/* =========================
-   Buttons
-========================= */
+/* Buttons */
 
 button {
     background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
@@ -206,9 +196,7 @@ button:hover {
 }
 
 
-/* =========================
-   Hero Section
-========================= */
+/* Hero Section */
 
 .hero-section {
     width: 100%;
@@ -261,9 +249,7 @@ button:hover {
 
 
 
-/* =========================
-   Main Layout
-========================= */
+/* Main Layout */
 
 .dashboard {
     width: 90%;
@@ -273,9 +259,7 @@ button:hover {
 }
 
 
-/* =========================
-   Cards
-========================= */
+/* Cards*/
 
 .upload-card,
 .prediction-card,
@@ -312,9 +296,7 @@ button:hover {
 }
 
 
-/* =========================
-   Upload Section
-========================= */
+/* Upload Section*/
 
 .upload-card {
     text-align: center;
@@ -377,9 +359,7 @@ input[type="file"] {
 }
 
 
-/* =========================
-   Camera Section
-========================= */
+/* Camera Section*/
 
 .camera-card {
     margin-top: 40px;
@@ -416,9 +396,7 @@ input[type="file"] {
 }
 
 
-/* =========================
-   Camera Overlay
-========================= */
+/* Camera Overlay*/
 
 .detection-overlay {
     position: absolute;
@@ -461,9 +439,7 @@ input[type="file"] {
     mix-blend-mode: screen;
 }
 
-/* =========================
-   How It Works / Steps
-========================= */
+/* How It Works / Steps*/
 
 .steps-section {
     width: 100vw;
@@ -577,9 +553,7 @@ input[type="file"] {
     color: #475569;
 }
 
-/* =========================
-   Prediction Result
-========================= */
+/* Prediction Result*/
 
 .prediction-card {
     margin-top: 30px;
@@ -621,9 +595,7 @@ input[type="file"] {
 }
 
 
-/* =========================
-   Top Predictions
-========================= */
+/* Top Predictions*/
 
 .top-predictions {
     margin-top: 35px;
@@ -670,9 +642,7 @@ input[type="file"] {
 }
 
 
-/* =========================
-   Images
-========================= */
+/* Images */
 
 .main-image,
 .analysis-image {
@@ -684,9 +654,7 @@ input[type="file"] {
 }
 
 
-/* =========================
-   Analysis
-========================= */
+/* Analysis*/
 
 .analysis-wrapper {
     margin-top: 50px;
@@ -736,9 +704,7 @@ input[type="file"] {
 }
 
 
-/* =========================
-   How It Works
-========================= */
+/* How It Works */
 
 .how-it-works {
     margin-top: 40px;
@@ -761,18 +727,14 @@ input[type="file"] {
 }
 
 
-/* =========================
-   Error Card
-========================= */
+/* Error Card*/
 
 .error-card {
     border: 1px solid rgba(239, 68, 68, 0.45);
 }
 
 
-/* =========================
-   Loading Overlay
-========================= */
+/* Loading Overlay*/
 
 #loading-overlay {
     position: fixed;
@@ -813,9 +775,7 @@ input[type="file"] {
 }
 
 
-/* =========================
-   Animations
-========================= */
+/* Animations */
 
 @keyframes fadeIn {
     from {
@@ -846,9 +806,7 @@ input[type="file"] {
     }
 }
 
-/* =========================
-   Footer
-========================= */
+/* Footer */
 
 .site-footer {
     width: 100%;
@@ -938,9 +896,7 @@ input[type="file"] {
 }
 
 
-/* =========================
-   Responsive
-========================= */
+/* Responsive */
 
 
 @media (max-width: 900px) {
