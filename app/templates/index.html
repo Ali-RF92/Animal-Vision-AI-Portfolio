@@ -26,22 +26,59 @@
     <!-- Background Glow -->
     <div class="background-glow"></div>
 
-    <main class="dashboard">
 
-        <!-- Hero Section -->
-        <header class="hero">
+    <!-- Header / Navigation -->
+    <header class="site-header">
 
-            <h1>Animal AI Vision</h1>
+        <div class="header-container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">🐾</span>
+                <span class="logo-text">Animal AI Vision</span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#home">Home</a>
+                <a href="#upload">Upload</a>
+                <a href="#camera">Live Camera</a>
+                <a href="#how-it-works">How It Works</a>
+            </nav>
+
+            <button id="theme-toggle" class="theme-toggle" type="button">
+                🌙
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Free Animal Identifier
+                <span>by Picture</span>
+            </h1>
 
             <p>
-                Deep Learning + Explainable AI Dashboard
+                Upload a photo or use your live camera to identify animals instantly.
+                Powered by AI for fast and explainable predictions.
             </p>
-            <button id="theme-toggle">Toggle Theme</button>
-        </header>
+
+        </div>
+
+    </section>
+
+
+    <!-- Main Content -->
+    <main class="dashboard">
 
 
         <!-- Upload Card -->
-        <section class="upload-card">
+        <section class="upload-card" id="upload">
 
             <form
                 action="/predict"
@@ -76,26 +113,22 @@
 
                 </label>
 
-                <!-- Preview Image -->
                 <img
                     id="preview-image"
                     class="preview-image"
                 >
 
                 <button type="submit">
-
                     Analyze Image
-
                 </button>
 
             </form>
 
         </section>
 
-    
-        <!-- CAMERA SECTION -->
 
-        <section class="camera-card">
+        <!-- Camera Section -->
+        <section class="camera-card" id="camera">
 
             <h2>Live Camera</h2>
 
@@ -107,25 +140,17 @@
                     playsinline
                 ></video>
 
-                
-                <!-- GRADCAM OVERLAY -->
-
                 <img
                     id="gradcam-overlay"
                     class="gradcam-overlay"
                 >
-
-
-                <!-- AI DETECTION BOX -->
 
                 <div class="detection-overlay">
 
                     <div class="detection-box">
 
                         <span>
-
                             Place animal here
-
                         </span>
 
                     </div>
@@ -166,9 +191,7 @@
         </section>
 
 
-
-        
-        <!-- LIVE CAMERA RESULT -->
+        <!-- Live Camera Result -->
         <section
             class="prediction-card"
             id="camera-result-card"
@@ -177,7 +200,6 @@
 
             <h2>Camera Prediction</h2>
 
-            <!-- Captured Image -->
             <div class="image-section">
 
                 <img
@@ -187,33 +209,23 @@
 
             </div>
 
-            <!-- Prediction -->
             <div class="prediction-info">
 
                 <p>
-
                     Animal:
-
                     <span
                         class="animal-name"
                         id="camera-animal-name"
-                    >
-                    </span>
-
+                    ></span>
                 </p>
 
             </div>
 
-            <!-- Confidence -->
             <div class="confidence-section">
 
                 <p>
-
                     Confidence:
-
-                    <strong id="camera-confidence">
-                    </strong>
-
+                    <strong id="camera-confidence"></strong>
                 </p>
 
                 <div class="progress-container">
@@ -221,22 +233,17 @@
                     <div
                         class="progress-bar"
                         id="camera-progress-bar"
-                    >
-                    </div>
+                    ></div>
 
                 </div>
 
             </div>
 
-            <!-- Top Predictions -->
-
             <div class="top-predictions">
 
                 <h3>Top AI Predictions</h3>
 
-                <div id="camera-top-predictions">
-
-                </div>
+                <div id="camera-top-predictions"></div>
 
             </div>
 
@@ -267,11 +274,11 @@
                 </div>
 
             </div>
+
         </section>
 
 
-
-        <!-- RESULT SECTION -->
+        <!-- Upload Result Section -->
         {% if result %}
 
             {% if result.success %}
@@ -280,57 +287,39 @@
 
                     <h2>Prediction Result</h2>
 
-                    <!-- Prediction -->
                     <div class="prediction-info">
 
                         <p>
-
                             Animal:
-
                             <span class="animal-name">
-
                                 {{ result.animal }}
-
                             </span>
-
                         </p>
 
                     </div>
 
-
-                    <!-- Confidence -->
                     <div class="confidence-section">
 
                         <p>
-
                             Confidence:
-
                             <strong>
-
                                 {{ result.confidence }}%
-
                             </strong>
-
                         </p>
 
-                        <!-- Main Progress -->
                         <div class="progress-container">
 
                             <div
                                 class="progress-bar"
                                 data-width="{{ result.confidence }}"
                             >
-
                                 {{ result.confidence }}%
-
                             </div>
 
                         </div>
 
                     </div>
 
-
-                    <!-- TOP 3 PREDICTIONS -->
                     <div class="top-predictions">
 
                         <h3>Top AI Predictions</h3>
@@ -340,15 +329,11 @@
                             <div class="prediction-row">
 
                                 <span>
-
                                     {{ item.animal }}
-
                                 </span>
 
                                 <span>
-
                                     {{ item.confidence }}%
-
                                 </span>
 
                             </div>
@@ -366,8 +351,6 @@
 
                     </div>
 
-
-                    <!-- Original Image -->
                     <div class="image-section">
 
                         <h3>Uploaded Image</h3>
@@ -383,15 +366,12 @@
 
             {% else %}
 
-                <!-- Error Card -->
                 <section class="prediction-card error-card">
 
                     <h2>Error</h2>
 
                     <p>
-
                         {{ result.error }}
-
                     </p>
 
                 </section>
@@ -401,20 +381,17 @@
         {% endif %}
 
 
-        <!-- AI ANALYSIS -->
+        <!-- AI Analysis -->
         {% if gradcam_path or ela_path %}
 
             <section class="analysis-wrapper">
 
                 <h2 class="analysis-title">
-
                     AI Explainability Analysis
-
                 </h2>
 
                 <div class="analysis-grid">
 
-                    <!-- ORIGINAL IMAGE -->
                     <div class="analysis-card">
 
                         <h3>Original Image</h3>
@@ -426,8 +403,6 @@
 
                     </div>
 
-
-                    <!-- GRADCAM -->
                     {% if gradcam_path %}
 
                         <div class="analysis-card">
@@ -440,18 +415,14 @@
                             >
 
                             <p class="analysis-description">
-
                                 Shows where the neural network focused
                                 while classifying the image.
-
                             </p>
 
                         </div>
 
                     {% endif %}
 
-
-                    <!-- ELA -->
                     {% if ela_path %}
 
                         <div class="analysis-card full-width">
@@ -464,10 +435,8 @@
                             >
 
                             <p class="analysis-description">
-
                                 Error Level Analysis visualization
                                 of image compression patterns.
-
                             </p>
 
                         </div>
@@ -480,11 +449,103 @@
 
         {% endif %}
 
+
+        <!-- How It Works Section -->
+        <section class="steps-section" id="how-it-works">
+
+            <div class="steps-content">
+
+                <h2>How to Identify Animals</h2>
+
+                <p class="steps-subtitle">
+                    Three simple steps to identify any animal instantly
+                </p>
+
+                <div class="steps-grid">
+
+                    <div class="step-card">
+
+                        <div class="step-icon">
+                            📷
+                        </div>
+
+                        <h3>1. Upload Photo</h3>
+
+                        <p>
+                            Take a clear photo of the animal or upload an existing image from your device.
+                        </p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <div class="step-icon">
+                            🤖
+                        </div>
+
+                        <h3>2. AI Analysis</h3>
+
+                        <p>
+                            Our AI analyzes the image and compares it with learned animal patterns.
+                        </p>
+
+                    </div>
+
+                    <div class="step-card">
+
+                        <div class="step-icon">
+                            ✅
+                        </div>
+
+                        <h3>3. Get Results</h3>
+
+                        <p>
+                            Receive a prediction with confidence score and explainability analysis.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
 
-    <!-- ADVANCED AI LOADING OVERLAY -->
+    <!-- Footer -->
+    <footer class="site-footer">
 
+        <div class="footer-container">
+
+            <div class="footer-brand">
+                <span class="footer-logo">🐾</span>
+                <span>Animal AI Vision</span>
+            </div>
+
+            <p>
+                Deep learning animal identification with upload, live camera,
+                confidence score, and explainability analysis.
+            </p>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#upload">Upload</a>
+                <a href="#camera">Live Camera</a>
+                <a href="#how-it-works">How It Works</a>
+            </div>
+
+            <small>
+                © 2026 Animal AI Vision. Built for Machine Learning and Deep Learning project.
+            </small>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Loading Overlay -->
     <div id="loading-overlay">
 
         <div class="loader-card">
@@ -494,53 +555,33 @@
             <h2>AI Processing</h2>
 
             <p id="loading-text">
-
                 Uploading image...
-
             </p>
 
-
-            <!-- Progress -->
-
             <div class="ai-progress-container">
-
                 <div id="ai-progress-bar"></div>
-
             </div>
-
-
-            <!-- AI Steps -->
 
             <div class="ai-steps">
 
                 <div class="ai-step" id="step-1">
-
                     Uploading image
-
                 </div>
 
                 <div class="ai-step" id="step-2">
-
                     Running neural network
-
                 </div>
 
                 <div class="ai-step" id="step-3">
-
                     Generating attention map
-
                 </div>
 
                 <div class="ai-step" id="step-4">
-
                     Running ELA analysis
-
                 </div>
 
                 <div class="ai-step" id="step-5">
-
                     Finalizing result
-
                 </div>
 
             </div>
@@ -549,10 +590,6 @@
 
     </div>
 
-
-    
-
-    <!-- JavaScript -->
 
     <script src="{{ url_for('static', filename='js.js') }}"></script>
 
