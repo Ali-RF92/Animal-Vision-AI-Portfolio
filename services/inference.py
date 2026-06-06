@@ -15,7 +15,7 @@ from pathlib import Path
 import tensorflow as tf
 import numpy as np
 from tensorflow.keras.preprocessing import image
-
+import gdown
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 
@@ -36,6 +36,21 @@ class_names = {
     value: key
     for key, value in class_indices.items()
 }
+
+# download model frome google-Drive
+if not MODEL_PATH.exists():
+
+    MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    print("Downloading model from Google Drive...")
+
+    gdown.download(
+        "https://drive.google.com/uc?id=1ioEgj7LdvkVII0smoeqOCp9gJTBBKYtg",
+        str(MODEL_PATH),
+        quiet=False
+    )
+
+    print("Model downloaded successfully.")
 
 
 # Load model once
