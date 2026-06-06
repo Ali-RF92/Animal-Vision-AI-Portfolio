@@ -77,15 +77,15 @@ def predict():
     result = predict_animal(image_path)
 
     # Generate Grad-CAM image
-    #gradcam_url = generate_gradcam(image_path)
+    gradcam_url = generate_gradcam(image_path)
 
     # Generate ELA image
-    #ela_url = generate_ela(image_path)
+    ela_url = generate_ela(image_path)
 
     return render_template(
         "index.html",
         result=result,
         image_path=image_url,
-        #gradcam_path=gradcam_url,
-        #ela_path=ela_url
+        gradcam_path=gradcam_url,
+        ela_path=ela_url
     )
