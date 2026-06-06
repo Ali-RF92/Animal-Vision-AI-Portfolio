@@ -26,12 +26,6 @@ const fileInput = document.getElementById("file-input");
 const previewImage = document.getElementById("preview-image");
 
 
-// CLICK TO SELECT
-dropZone.addEventListener("click", () => {
-
-    fileInput.click();
-});
-
 
 // FILE INPUT PREVIEW
 fileInput.addEventListener("change", () => {
